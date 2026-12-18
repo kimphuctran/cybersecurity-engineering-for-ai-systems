@@ -1,0 +1,4 @@
+policy,supervisors,horizon_min,service_loss_site_min,availability_fraction,unqualified_remote_site_min,supervisor_min,sites_started_after_90_min
+immediate,0,180.0,570.0,0.7361111111111112,480.0,0.0,0
+blanket,0,180.0,1200.0,0.4444444444444444,0.0,0.0,12
+staged,2,180.0,895.0,0.5856481481481481,0.0,155.0,4

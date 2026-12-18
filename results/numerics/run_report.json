@@ -1,0 +1,70 @@
+{
+  "MathematicalChecks": {
+    "test_methods": 22,
+    "failures": 0,
+    "errors": 0
+  },
+  "GovernanceChecks": {
+    "test_methods": 12,
+    "failures": 0,
+    "errors": 0
+  },
+  "boolean_conformance": {
+    "configurations": 512,
+    "allowed": 1,
+    "scope": "Nine Boolean predicate inputs; exhaustive finite truth table"
+  },
+  "cold_chain": {
+    "status": "PASS",
+    "evidence_type": "deterministic analytical example",
+    "source_incident_data": false,
+    "model_training": false,
+    "live_devices": false,
+    "iot_test_methods": 12,
+    "iot_test_failures": 0,
+    "iot_test_errors": 0,
+    "scenario": {
+      "initial_c": 4.0,
+      "warm_equilibrium_c": 24.0,
+      "alarm_c": 6.0,
+      "engineering_limit_c": 8.0,
+      "warming_tau_min": 30.0,
+      "cooling_tau_min": 12.0,
+      "sampling_min": 1.0,
+      "under_read_bound_c": 0.3,
+      "horizon_min": 60.0
+    },
+    "continuous_alarm_min": 3.665029019226227,
+    "engineering_limit_min": 6.694306539426293,
+    "grid_configurations": 16,
+    "python": "3.12.16",
+    "program_sha256": "da0204e7f7f3e95aa6b04aef4898ccde204dabf161f825598b3795b3ebce0a63"
+  },
+  "phase_sweep": {
+    "grid_points": 1000,
+    "warming_tau_min": 15,
+    "sampling_min": 2,
+    "points_before_limit": 632,
+    "scope": "Deterministic phase grid, not an observed failure probability"
+  },
+  "status": "PASS",
+  "config": {
+    "seed": 20261013,
+    "calibration_episodes": 3999,
+    "test_episodes": 6000,
+    "horizon": 240,
+    "change_time": 81,
+    "nominal_rho": 0.35,
+    "ewma_weight": 0.2,
+    "cusum_reference": 0.5,
+    "episode_alpha": 0.05
+  },
+  "evidence": "Synthetic observations and an inert local implementation",
+  "field_validation": "NOT_RUN",
+  "real_LLM_evaluation": "NOT_RUN",
+  "real_devices": false,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sqlite": "3.55.0"
+}

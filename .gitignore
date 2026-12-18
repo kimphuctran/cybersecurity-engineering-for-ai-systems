@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+public_data/ics_nad/*.csv

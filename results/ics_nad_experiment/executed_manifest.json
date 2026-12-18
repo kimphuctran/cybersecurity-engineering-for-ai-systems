@@ -1,0 +1,266 @@
+{
+  "random_seed": 20261130,
+  "false_alarm_target_in_calibration": 0.05,
+  "preprocessing": "training-median imputation; robust scaling (10/90); 25-unit clipping; selected training-varying numeric flow features only",
+  "flow_score_time": "post-flow completion, not at packet start",
+  "training": "benign-only, label-informed retrospective selection, first 60% of each capture",
+  "calibration": "benign-only held-out middle 20%; empirical 95% upper-tail threshold",
+  "test": "chronological last 20%; one continuous recording per vendor/attack; no independent capture-level inference",
+  "source": "Zhou et al. 2025 Science Data Bank V1, DOI 10.57760/sciencedb.25938",
+  "libraries": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "captures": [
+    {
+      "capture": "Siemens_arp_0709-.csv",
+      "sha256": "43e92479cd4018557c9a705aa3bf479af56237070d0047a03d386f1c62f5b60c",
+      "rows": 1792,
+      "train_range": [
+        0,
+        1074
+      ],
+      "cal_range": [
+        1075,
+        1432
+      ],
+      "test_range": [
+        1433,
+        1791
+      ],
+      "counts": {
+        "train_attack": 192,
+        "cal_attack": 87,
+        "test_attack": 71
+      },
+      "features_selected": [
+        "duration",
+        "sPackets",
+        "rPackets",
+        "sBytesSum",
+        "rBytesSum",
+        "sBytesMax",
+        "rBytesMax",
+        "sBytesMin",
+        "rBytesMin",
+        "sBytesAvg",
+        "rBytesAvg",
+        "sLoad",
+        "rLoad",
+        "sPayloadSum",
+        "rPayloadSum",
+        "sPayloadMax",
+        "rPayloadMax",
+        "sInterPacketAvg",
+        "rInterPacketAvg"
+      ],
+      "integrity_notice": "Labels used to retrospectively select benign-only fitting and calibration rows; NOT a causal real-time deployment protocol"
+    },
+    {
+      "capture": "ABB_nmap_0715_.csv",
+      "sha256": "d4ad1f649d3da4bfdeb9910bd21b2a69c1f34807ee64cc22495e19c61b38db08",
+      "rows": 4696,
+      "train_range": [
+        0,
+        2816
+      ],
+      "cal_range": [
+        2817,
+        3755
+      ],
+      "test_range": [
+        3756,
+        4695
+      ],
+      "counts": {
+        "train_attack": 7,
+        "cal_attack": 0,
+        "test_attack": 6
+      },
+      "features_selected": [
+        "duration",
+        "sPackets",
+        "rPackets",
+        "sBytesSum",
+        "rBytesSum",
+        "sBytesMax",
+        "rBytesMax",
+        "sBytesMin",
+        "rBytesMin",
+        "sBytesAvg",
+        "rBytesAvg",
+        "sLoad",
+        "rLoad",
+        "sPayloadSum",
+        "rPayloadSum",
+        "sPayloadMax",
+        "rPayloadMax",
+        "sInterPacketAvg",
+        "rInterPacketAvg"
+      ],
+      "integrity_notice": "Labels used to retrospectively select benign-only fitting and calibration rows; NOT a causal real-time deployment protocol"
+    }
+  ],
+  "detector_metrics": [
+    {
+      "capture": "Siemens_arp_0709-.csv",
+      "method": "Isolation forest",
+      "split": "chronological 60/20/20",
+      "train_benign": 883,
+      "cal_benign": 271,
+      "features": 19,
+      "n_test": 359,
+      "n_attack": 71,
+      "TP": 0,
+      "FP": 9,
+      "FN": 71,
+      "TN": 279,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.03125,
+      "threshold": 0.62978379,
+      "average_precision": 0.446944
+    },
+    {
+      "capture": "Siemens_arp_0709-.csv",
+      "method": "Robust distance",
+      "split": "chronological 60/20/20",
+      "train_benign": 883,
+      "cal_benign": 271,
+      "features": 19,
+      "n_test": 359,
+      "n_attack": 71,
+      "TP": 0,
+      "FP": 8,
+      "FN": 71,
+      "TN": 280,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.027778,
+      "threshold": 11.04494949,
+      "average_precision": 0.368819
+    },
+    {
+      "capture": "Siemens_arp_0709-.csv",
+      "method": "Protocol=ARP shortcut",
+      "split": "same capture / descriptive",
+      "train_benign": 883,
+      "cal_benign": 271,
+      "features": 1,
+      "n_test": 359,
+      "n_attack": 71,
+      "TP": 71,
+      "FP": 0,
+      "FN": 0,
+      "TN": 288,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.5,
+      "average_precision": 1.0
+    },
+    {
+      "capture": "ABB_nmap_0715_.csv",
+      "method": "Isolation forest",
+      "split": "chronological 60/20/20",
+      "train_benign": 2810,
+      "cal_benign": 939,
+      "features": 19,
+      "n_test": 940,
+      "n_attack": 6,
+      "TP": 6,
+      "FP": 30,
+      "FN": 0,
+      "TN": 904,
+      "precision": 0.166667,
+      "recall": 1.0,
+      "f1": 0.285714,
+      "fpr": 0.03212,
+      "threshold": 0.54043547,
+      "average_precision": 0.124328
+    },
+    {
+      "capture": "ABB_nmap_0715_.csv",
+      "method": "Robust distance",
+      "split": "chronological 60/20/20",
+      "train_benign": 2810,
+      "cal_benign": 939,
+      "features": 19,
+      "n_test": 940,
+      "n_attack": 6,
+      "TP": 6,
+      "FP": 27,
+      "FN": 0,
+      "TN": 907,
+      "precision": 0.181818,
+      "recall": 1.0,
+      "f1": 0.307692,
+      "fpr": 0.028908,
+      "threshold": 12.8,
+      "average_precision": 0.163131
+    }
+  ],
+  "authorization_fixture": [
+    {
+      "scenario": "valid",
+      "n": 42,
+      "denied": 0,
+      "executed_intents": 42,
+      "effects": 42,
+      "labels_observed": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "changed_evidence",
+      "n": 42,
+      "denied": 42,
+      "executed_intents": 0,
+      "effects": 0,
+      "labels_observed": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "changed_request",
+      "n": 42,
+      "denied": 42,
+      "executed_intents": 0,
+      "effects": 0,
+      "labels_observed": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "revoked_after_prepare",
+      "n": 42,
+      "denied": 0,
+      "executed_intents": 0,
+      "effects": 0,
+      "labels_observed": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "retry_after_effect",
+      "n": 42,
+      "denied": 0,
+      "executed_intents": 42,
+      "effects": 42,
+      "labels_observed": [
+        0,
+        1
+      ]
+    }
+  ],
+  "authorization_notice": "42 data-derived evidence records tested with five inert local policy scenarios each; grants, changes, actions and temperature/asset states are constructed fixtures, not recorded ICS-NAD operations"
+}

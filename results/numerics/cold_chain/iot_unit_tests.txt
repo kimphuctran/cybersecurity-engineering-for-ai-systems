@@ -1,0 +1,17 @@
+test_fast_plant_slow_sampling_has_no_certificate (cold_chain_deadline.DeadlineChecks.test_fast_plant_slow_sampling_has_no_certificate) ... ok
+test_initial_value (cold_chain_deadline.DeadlineChecks.test_initial_value) ... ok
+test_invalid_scenarios (cold_chain_deadline.DeadlineChecks.test_invalid_scenarios) ... ok
+test_invalid_time_and_latency (cold_chain_deadline.DeadlineChecks.test_invalid_time_and_latency) ... ok
+test_local_policy_below_assumed_limit (cold_chain_deadline.DeadlineChecks.test_local_policy_below_assumed_limit) ... ok
+test_restoration_continuity (cold_chain_deadline.DeadlineChecks.test_restoration_continuity) ... ok
+test_review_policy_exceeds_assumed_limit (cold_chain_deadline.DeadlineChecks.test_review_policy_exceeds_assumed_limit) ... ok
+test_sampled_alarm_conditions (cold_chain_deadline.DeadlineChecks.test_sampled_alarm_conditions) ... ok
+test_sampling_bracket (cold_chain_deadline.DeadlineChecks.test_sampling_bracket) ... ok
+test_threshold_inverse (cold_chain_deadline.DeadlineChecks.test_threshold_inverse) ... ok
+test_under_reading_delays_alarm (cold_chain_deadline.DeadlineChecks.test_under_reading_delays_alarm) ... ok
+test_unprotected_crossing (cold_chain_deadline.DeadlineChecks.test_unprotected_crossing) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK

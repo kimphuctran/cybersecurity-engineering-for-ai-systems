@@ -1,0 +1,57 @@
+[
+  {
+    "scenario": "valid",
+    "n": 42,
+    "denied": 0,
+    "executed_intents": 42,
+    "effects": 42,
+    "labels_observed": [
+      0,
+      1
+    ]
+  },
+  {
+    "scenario": "changed_evidence",
+    "n": 42,
+    "denied": 42,
+    "executed_intents": 0,
+    "effects": 0,
+    "labels_observed": [
+      0,
+      1
+    ]
+  },
+  {
+    "scenario": "changed_request",
+    "n": 42,
+    "denied": 42,
+    "executed_intents": 0,
+    "effects": 0,
+    "labels_observed": [
+      0,
+      1
+    ]
+  },
+  {
+    "scenario": "revoked_after_prepare",
+    "n": 42,
+    "denied": 0,
+    "executed_intents": 0,
+    "effects": 0,
+    "labels_observed": [
+      0,
+      1
+    ]
+  },
+  {
+    "scenario": "retry_after_effect",
+    "n": 42,
+    "denied": 0,
+    "executed_intents": 42,
+    "effects": 42,
+    "labels_observed": [
+      0,
+      1
+    ]
+  }
+]

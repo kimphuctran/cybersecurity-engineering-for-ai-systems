@@ -1,0 +1,6 @@
+capture,method,split,train_benign,cal_benign,features,n_test,n_attack,TP,FP,FN,TN,precision,recall,f1,fpr,threshold,average_precision
+Siemens_arp_0709-.csv,Isolation forest,chronological 60/20/20,883,271,19,359,71,0,9,71,279,0.0,0.0,0.0,0.03125,0.62978379,0.446944
+Siemens_arp_0709-.csv,Robust distance,chronological 60/20/20,883,271,19,359,71,0,8,71,280,0.0,0.0,0.0,0.027778,11.04494949,0.368819
+Siemens_arp_0709-.csv,Protocol=ARP shortcut,same capture / descriptive,883,271,1,359,71,71,0,0,288,1.0,1.0,1.0,0.0,0.5,1.0
+ABB_nmap_0715_.csv,Isolation forest,chronological 60/20/20,2810,939,19,940,6,6,30,0,904,0.166667,1.0,0.285714,0.03212,0.54043547,0.124328
+ABB_nmap_0715_.csv,Robust distance,chronological 60/20/20,2810,939,19,940,6,6,27,0,907,0.181818,1.0,0.307692,0.028908,12.8,0.163131

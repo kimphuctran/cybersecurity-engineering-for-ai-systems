@@ -1,0 +1,56 @@
+{
+  "title": "Governed execution and authorization",
+  "metrics": [
+    [
+      "Decision",
+      "EXECUTED"
+    ],
+    [
+      "Physical effects (sim.)",
+      "1"
+    ],
+    [
+      "Approved identity",
+      "engineer-A"
+    ],
+    [
+      "Policy boundary",
+      "LOCAL"
+    ]
+  ],
+  "chart": null,
+  "table": [
+    {
+      "stage": "Approval",
+      "outcome": "Issued for exact request"
+    },
+    {
+      "stage": "Reference monitor",
+      "outcome": "Intent committed"
+    },
+    {
+      "stage": "Execution recheck",
+      "outcome": "executed"
+    }
+  ],
+  "details": {
+    "plant": [
+      400,
+      1
+    ],
+    "grants": [
+      [
+        "lab-1",
+        1
+      ]
+    ],
+    "intents": [
+      [
+        "lab-1",
+        "executed",
+        ""
+      ]
+    ]
+  },
+  "note": "The Python reference monitor authenticates a fixture grant, binds exact request and artifact, commits a durable intent, and rechecks authority before an inert SQLite update. No device is connected."
+}

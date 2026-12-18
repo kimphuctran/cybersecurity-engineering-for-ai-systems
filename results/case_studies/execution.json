@@ -1,0 +1,9 @@
+{
+  "data_origin": "Synthetic fixed inputs; no incident measurements",
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "sites": 12,
+  "staffing_cases": 15,
+  "policy_cases": 3
+}

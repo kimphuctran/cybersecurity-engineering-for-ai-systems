@@ -1,0 +1,28 @@
+{
+  "dataset": "ICS-NAD",
+  "doi": "10.57760/sciencedb.25938",
+  "release": "V1",
+  "dataset_year": 2025,
+  "accessed": "2026-11-30",
+  "license": "CC0-1.0",
+  "license_metadata": "https://api.datacite.org/dois/10.57760/sciencedb.25938",
+  "article_doi": "10.1038/s41597-026-06738-x",
+  "files": [
+    {
+      "filename": "Siemens_arp_0709-.csv",
+      "repository_path": "/V1/labeled_CSV/Siemens_LONG_0723/Siemens_arp_0709-.csv",
+      "public_download_url": "https://china.scidb.cn/download?fileId=e8be343e29da286b18551a17a3a1b950",
+      "bytes": 681684,
+      "md5": "e705ab531cb3c305ace88aa7617b5a75",
+      "sha256": "43e92479cd4018557c9a705aa3bf479af56237070d0047a03d386f1c62f5b60c"
+    },
+    {
+      "filename": "ABB_nmap_0715_.csv",
+      "repository_path": "/V1/labeled_CSV/ABB/ABB_nmap_0715_.csv",
+      "public_download_url": "https://china.scidb.cn/download?fileId=39442195621a6d5670985d404856cbd7",
+      "bytes": 2212018,
+      "md5": "4b1762b7e40f77aebc138093754ac9d9",
+      "sha256": "d4ad1f649d3da4bfdeb9910bd21b2a69c1f34807ee64cc22495e19c61b38db08"
+    }
+  ]
+}

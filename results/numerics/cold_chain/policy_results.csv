@@ -1,0 +1,4 @@
+policy,sampled_alarm_min,restoration_min,peak_c,first_limit_min,conservative_margin_min,strictly_below_limit
+No restoration,4.0,,21.293294335267746,6.694306539426293,,False
+Central review,4.0,10.0,9.669373788524215,6.694306539426293,-3.970722479799934,False
+Pre-authorized local protection,4.0,4.25,6.6417897644410715,,1.7792775202000661,True

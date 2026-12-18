@@ -1,0 +1,23 @@
+test_bad_policy (__main__.CaseStudyTests.test_bad_policy) ... ok
+test_bad_staff (__main__.CaseStudyTests.test_bad_staff) ... ok
+test_common_cause_endpoints (__main__.CaseStudyTests.test_common_cause_endpoints) ... ok
+test_common_cause_joint (__main__.CaseStudyTests.test_common_cause_joint) ... ok
+test_common_cause_marginal (__main__.CaseStudyTests.test_common_cause_marginal) ... ok
+test_duplicate (__main__.CaseStudyTests.test_duplicate) ... ok
+test_fixed_metrics (__main__.CaseStudyTests.test_fixed_metrics) ... ok
+test_invalid_site (__main__.CaseStudyTests.test_invalid_site) ... ok
+test_monotone_staff_in_fixture (__main__.CaseStudyTests.test_monotone_staff_in_fixture) ... ok
+test_no_early_start (__main__.CaseStudyTests.test_no_early_start) ... ok
+test_nonfinite (__main__.CaseStudyTests.test_nonfinite) ... ok
+test_permutation_determinism (__main__.CaseStudyTests.test_permutation_determinism) ... ok
+test_readiness_order (__main__.CaseStudyTests.test_readiness_order) ... ok
+test_short_horizon (__main__.CaseStudyTests.test_short_horizon) ... ok
+test_staff_capacity (__main__.CaseStudyTests.test_staff_capacity) ... ok
+test_staged_no_unqualified_remote (__main__.CaseStudyTests.test_staged_no_unqualified_remote) ... ok
+test_unlimited_staff (__main__.CaseStudyTests.test_unlimited_staff) ... ok
+test_zero_staff (__main__.CaseStudyTests.test_zero_staff) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.005s
+
+OK

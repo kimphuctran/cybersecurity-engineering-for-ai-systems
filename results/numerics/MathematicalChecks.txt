@@ -1,0 +1,27 @@
+test_conditional_rank_probability (__main__.MathematicalChecks.test_conditional_rank_probability) ... ok
+test_cusum_identity (__main__.MathematicalChecks.test_cusum_identity) ... ok
+test_diagnostic_accuracy_increases (__main__.MathematicalChecks.test_diagnostic_accuracy_increases) ... ok
+test_entropy_security_counterexample (__main__.MathematicalChecks.test_entropy_security_counterexample) ... ok
+test_extragradient_contraction (__main__.MathematicalChecks.test_extragradient_contraction) ... ok
+test_fast_warming_unfavorable_phase (__main__.MathematicalChecks.test_fast_warming_unfavorable_phase) ... ok
+test_kernel_counterexample (__main__.MathematicalChecks.test_kernel_counterexample) ... ok
+test_logdet_collapse (__main__.MathematicalChecks.test_logdet_collapse) ... ok
+test_logdet_finite_difference (__main__.MathematicalChecks.test_logdet_finite_difference) ... ok
+test_logdet_singular_supported (__main__.MathematicalChecks.test_logdet_singular_supported) ... ok
+test_logdet_translation (__main__.MathematicalChecks.test_logdet_translation) ... ok
+test_low_prevalence_posterior (__main__.MathematicalChecks.test_low_prevalence_posterior) ... ok
+test_missingness_bounds (__main__.MathematicalChecks.test_missingness_bounds) ... ok
+test_rank_rejects_nonfinite (__main__.MathematicalChecks.test_rank_rejects_nonfinite) ... ok
+test_rank_resolution (__main__.MathematicalChecks.test_rank_resolution) ... ok
+test_sampling_phase_zero (__main__.MathematicalChecks.test_sampling_phase_zero) ... ok
+test_scalar_kkt (__main__.MathematicalChecks.test_scalar_kkt) ... ok
+test_score_shapes (__main__.MathematicalChecks.test_score_shapes) ... ok
+test_simultaneous_divergence (__main__.MathematicalChecks.test_simultaneous_divergence) ... ok
+test_strict_ties (__main__.MathematicalChecks.test_strict_ties) ... ok
+test_wilson_endpoints (__main__.MathematicalChecks.test_wilson_endpoints) ... ok
+test_xor_composition (__main__.MathematicalChecks.test_xor_composition) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.007s
+
+OK
