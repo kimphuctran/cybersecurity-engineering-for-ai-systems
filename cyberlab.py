@@ -95,6 +95,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(400,str(e))
             return
         names={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js'}
+        for page in ('cases.html','cases.css','bridge.js','learning.js','physical.js','trust.js','recovery.js','design.js','explorer.js'):
+            names['/'+page]=page
         if u.path not in names: self.send_error(404);return
         path=ROOT/'web'/names[u.path]; self.send_response(200); self.send_header('Content-Type',{'html':'text/html; charset=utf-8','css':'text/css','js':'application/javascript'}[path.suffix[1:]]);self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(path.read_bytes())
 

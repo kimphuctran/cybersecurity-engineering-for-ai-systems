@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberLab · Case explorer</title><link rel="stylesheet" href="cases.css"></head>
+<body>
+<header><div class="frame"><div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2L30 8V17Q29 28 16 34Q3 28 2 17V8Z" stroke="#61ddc3" fill="none" stroke-width="2"/><path stroke="#61ddc3" stroke-width="2" fill="none" d="M2 17H10L13 12L17 23L20 17H30"/></svg>CyberLab</div>
+<div class="pub"><strong>Cybersecurity Engineering of AI Systems in Industrial Applications</strong><small>Kim Phuc Tran &nbsp; / &nbsp; ENSAIT · Université de Lille · GEMTEX &nbsp; / &nbsp; Elsevier</small></div>
+<a id="python" href="index.html">Python labs ↗</a></div></header>
+<div class="frame page">
+<aside><div class="label" id="counter"></div><div id="groups"></div><div class="rule"></div><div class="label" id="groupName"></div><div id="cases"></div></aside>
+<main>
+<div class="line"><span class="label" id="section"></span><span class="tag">Teaching simulation</span></div>
+<h1 id="title"></h1><p id="context"></p>
+<div class="grid">
+<div class="panel parameters"><div class="line"><h2>Experiment</h2><button class="text" id="reset">↺ Reset</button></div><div id="controls"></div>
+<div class="buttons"><button id="pin">Pin run</button><button id="export">Export JSON ↓</button></div></div>
+<div class="panel chart"><div id="metrics"></div><div class="line chartTop"><h2 id="chartTitle"></h2><span id="unit"></span></div><div id="legend"></div><div id="plot"></div></div>
+</div>
+<div class="grid lower"><div id="verdict" aria-live="polite"></div><div class="panel trace"><div class="line"><h2>Decision trace</h2><small>Evidence at this setting</small></div><div id="steps"></div></div></div>
+<div id="delta" hidden></div>
+<div class="exercise"><b>Try it</b><span id="exercise"></span></div>
+<details id="details"><summary>Model &amp; assumptions</summary><p id="formula"></p><p id="note"></p></details>
+<footer>Local calculations · No live systems connected <span>CyberLab &nbsp; / &nbsp; Kim Phuc Tran</span></footer>
+</main></div>
+<script>const catalog=[];function register(c){catalog.push(c)}</script>
+<script src="bridge.js"></script><script src="learning.js"></script><script src="physical.js"></script><script src="trust.js"></script><script src="recovery.js"></script><script src="design.js"></script><script src="explorer.js"></script>
+</body></html>

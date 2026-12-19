@@ -1,6 +1,26 @@
 # Teaching guide: CyberLab
 
-The five local simulation laboratories support a graduate engineering, data science, cybersecurity or industrial AI course. No exercise connects to industrial equipment or a third-party service. These exercises accompany *Cybersecurity Engineering of AI Systems in Industrial Applications* (Elsevier, in press). The repository contains code and teaching materials.
+The 36 browser cases and five Python laboratories accompany *Cybersecurity Engineering of AI Systems in Industrial Applications* by Kim Phuc Tran (Elsevier, in press). All exercises run locally with teaching data. No exercise connects to industrial equipment or a third-party service.
+
+[Chapter and Appendix D index](cases.md) · [Screenshot gallery](gallery.md) · [Installation](../README.md#run-the-python-labs)
+
+## A 20-minute demonstration of XAI by design and HCLM
+
+Open `CyberLab.html` in a browser. Ask the class to decide what evidence they would need before accepting an updated cold-store monitor. Have students record each decision before changing the next setting.
+
+| Time | Screen | Activity | Check |
+|---|---|---|---|
+| 4 min | XAI by design | Reconstruct the score, then remove the temperature excess. | 10 + 40 + 12.5 + 6 = 68.5 points. Removing heat leaves 28.5 points against a review threshold of 65. |
+| 4 min | Explanation audit | Keep the display at 20% while moving the heat share to 80%. | The score stays at 0.50. The signed-off explanation may no longer agree with the new inputs. |
+| 5 min | HCLM update | Pin the default result. Reduce the step size from 0.50 to 0.30. | The proposed gain moves from 0.670 to 0.802. Only the second clears the 0.750 floor. Ask which terms contributed to the step. |
+| 5 min | XAI × HCLM | Pin the default run. Try approval at λ = 0.4. Turn approval off, raise λ to 1.8, then approve. | Approval alone cannot rescue a failed warming test. Once the test passes, the installed weight changes only upon approval. |
+| 2 min | Debrief | Export the last comparison. Explain why 0.733 and 0.767 can both be correct. | One value is the score for the current reading. The other is the response to a separately specified test fault. |
+
+The controls in **HCLM update** and **XAI × HCLM** use two different scalar examples. The first exposes the contribution of each derivative. The second follows a proposed thermal weight through testing and human review. The examples share a principle, while their coefficients and input scales differ.
+
+## From a classroom model to a research question
+
+Choose one condition held fixed in the simulation. For example, the warming test uses a single pair of readings. Propose a test set that varies the thermal load and sensor quality across sites. Specify which sites supply calibration data, which remain unseen until evaluation and how many independent operating episodes are needed. Compare missed faults, false alarms and time spent in review. Report any site for which the new model fails the response requirement, even if average error falls.
 
 ## A three-hour practical session
 

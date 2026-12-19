@@ -1,4 +1,4 @@
-"""Numerical laboratory for Cybersecurity Engineering for AI Systems.
+"""Numerical laboratory for Cybersecurity Engineering of AI Systems in Industrial Applications.
 
 Generate synthetic episodes and evaluate an inert local authorization store.
 Run with --out to write results to a chosen directory.

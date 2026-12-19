@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberLab · Case explorer</title><style>:root{--ink:#112b3c;--soft:#516a7b;--green:#006f66;--border:#d6e0e5;--tint:#d9f3ea}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 'Inter','Segoe UI',Arial,sans-serif;background:#f2f5f7;color:var(--ink);font-variant-numeric:tabular-nums}button,input,a{font:inherit;cursor:pointer}button,a{color:inherit;text-decoration:none;background:none;border:0;text-align:left}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e59138;outline-offset:2px}
+.frame{width:min(1440px,95%);margin:0 auto}header{background:#102b3e;color:white}header .frame,.brand,.page,.line,.buttons,.exercise,footer{display:flex;align-items:center}header .frame{min-height:90px;gap:26px;padding:14px 0}.brand{gap:11px;font-size:25px;font-weight:750;letter-spacing:-1px}.pub{border-left:1px solid #345363;padding-left:25px}.pub strong{font:normal 21px/1.27 Georgia,'Liberation Serif',serif}.pub small{display:block;color:#b9d1da;font-size:12px;margin-top:4px}header a{margin-left:auto;border:1px solid #567282;font-size:13px;font-weight:600;padding:8px 14px;border-radius:7px;white-space:nowrap}header a:hover{background:#264b5d}
+.page{align-items:flex-start;gap:30px;padding:27px 0}aside{width:218px;flex-shrink:0}main{min-width:0;flex:1}.label,.tag,.micro{font-size:11px;letter-spacing:1.55px;font-weight:750;text-transform:uppercase;color:var(--green)}aside .label{display:block;color:#5a7181;margin:7px 0 13px 10px}.rule{margin:20px 10px;border-top:1px solid var(--border)}aside button{display:flex;gap:10px;align-items:center;font-size:14px;width:100%;border-radius:8px;padding:10px 11px;margin:2px 0;line-height:1.35;color:#3e5868;font-weight:550}aside button:hover,.buttons button:hover{background:#e2ebef}aside button[aria-current=true]{color:white;background:#163747}aside button span{margin-left:auto;font-size:11px;opacity:.82}aside svg{width:18px;height:18px;flex-shrink:0}#cases button{font-size:13px;padding:9px 10px}#cases b{font:12px monospace;color:#6b8190}#cases button[aria-current=true]{color:#005a51;background:#ceede6;font-weight:700}#cases button[aria-current=true] b{color:#007467}
+.line,footer{justify-content:space-between;gap:12px}.tag{border:1px solid #c9d6de;color:#536d7a;border-radius:15px;letter-spacing:.65px;padding:4px 11px;font-size:10px}h1,h2,p{margin:0}h1{font-size:clamp(26px,2.4vw,36px);line-height:1.14;letter-spacing:-1.1px;margin:6px 0 8px}#context{color:var(--soft);font-size:15px;max-width:870px;margin-bottom:19px}h2{font-size:16px;letter-spacing:-.3px}.grid{display:grid;grid-template-columns: minmax(295px,31%) minmax(0,1fr);gap:16px}.panel,#verdict{border-radius:13px;padding:20px 22px;background:white;border:1px solid var(--border);min-width:0;box-shadow:0 2px 3px #15304005}.parameters{display:flex;flex-direction:column}.text{color:var(--green);font-weight:650;font-size:13px;padding:0}.buttons{gap:8px;margin-top:auto;padding-top:20px}.buttons button{border:1px solid #cbd9de;padding:10px 12px;font-size:13px;font-weight:650;border-radius:7px;text-align:center;flex:1}.buttons #pin{background:var(--green);color:white;border-color:transparent}.buttons #pin:hover{background:#04564e}
+#controls{margin:6px 0;display:flex;flex-direction:column;justify-content:space-evenly;flex:1}label{display:block;margin:10px 0 2px;font-size:13px;font-weight:550}output{color:var(--green);white-space:nowrap;font-weight:bold}input[type=range]{display:block;width:100%;margin:12px 0 6px;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,#118879 0 var(--fill),#e2eaee var(--fill) 100%);height:5px;border-radius:10px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#087d70;border:2px solid white;box-shadow:0 0 0 1px #087d70}input[type=range]::-moz-range-thumb{background:var(--green);border:2px solid white}input[type=checkbox]{width:34px;height:20px;appearance:none;-webkit-appearance:none;background:#8096a3;border-radius:18px;margin:0;padding:3px;flex-shrink:0}input[type=checkbox]:checked{background:#007a6c}input[type=checkbox]:before{display:block;content:'';background:white;width:14px;height:14px;border-radius:50%}input:checked:before{transform:translateX(14px)}.toggle{display:flex;align-items:center;gap:8px}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:15px;border-bottom:1px solid #e3eaed;margin-bottom:16px}#metrics>div{padding-right:7px;overflow-wrap:anywhere}#metrics>div+div{padding-left:17px;border-left:1px solid #e3eaed}small,#unit{color:var(--soft);font-size:12px}.num{display:block;font-size:clamp(21px,1.95vw,30px);letter-spacing:-.65px;font-weight:650;line-height:1.2;margin-top:5px}.num small{letter-spacing:0;font-size:13px}.num.long{font-size:19px}#metrics>div:first-child .num{color:var(--green)}
+#legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#465f70;margin-top:8px}#legend i{display:inline-block;width:14px;height:3px;margin:0 5px 3px 0}#plot svg{width:100%;display:block;overflow:visible}#plot{padding-top:5px}#unit{white-space:nowrap}.lower{margin-top:16px}#verdict{background:#102f40;color:white;border:0;position:relative;overflow:hidden}#verdict:before{content:'';display:block;width:4px;height:100%;position:absolute;left:0;top:0;background:var(--accent)}#verdict strong{display:block;font-size:20px;line-height:1.2;margin:10px 0 7px;letter-spacing:-.45px}#verdict p{font-size:13px;color:#deebef}.micro{color:var(--accent)}.step{display:grid;grid-template-columns:21px minmax(114px,25%) 1fr;align-items:center;gap:9px;font-size:13px;border-top:1px solid #e5ecee;padding:9px 0;color:#465f70}.step b{color:var(--ink);font-weight:600}.step:first-child{margin-top:11px}.step:last-child{padding-bottom:0}.step i{font-style:normal;text-align:center;line-height:20px;font-size:13px;font-weight:bold;border-radius:50%;color:#166553;background:#d6f4e9}.step i.no{background:#ffe5d9;color:#a94320}.step i.info{background:#e2edf9;color:#335d84}
+.exercise,#delta{background:#dff1ed;border-radius:9px;padding:13px 18px;font-size:13px;gap:18px;margin-top:16px}.exercise b{white-space:nowrap;color:#00665d}#delta{background:#e1eaf7}details{font-size:13px;color:var(--soft);padding:16px 3px}summary{cursor:pointer;color:var(--ink);font-weight:600}details p{margin:8px 0}#formula{font:14px/1.5 monospace;color:var(--green)}footer{font-size:11px;color:#617887;border-top:1px solid #d5e0e5;padding-top:12px}
+@media(max-width:1150px){aside{width:183px}.page{gap:16px}.grid{grid-template-columns:minmax(268px,32%) minmax(0,1fr);gap:12px}.panel,#verdict{padding:16px}.pub strong{font-size:18px}.step{font-size:12px}}
+@media(max-width:1000px){.page{display:block}aside{width:100%;margin-bottom:20px}#groups,#cases{display:flex;overflow:auto;gap:5px}aside button{flex-shrink:0;width:auto;white-space:nowrap}aside .label,.rule{display:none}.pub{border:0;padding:0}header .frame{flex-wrap:wrap;gap:12px}.pub{order:3;flex-basis:100%}}
+@media(max-width:730px){.grid{grid-template-columns:1fr}.page{padding-top:13px}.parameters{display:block}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}.line{flex-wrap:wrap;gap:5px}.label{letter-spacing:.85px}.num{font-size:18px}.step{grid-template-columns:20px 1fr}.step span{grid-column:2}.exercise{align-items:flex-start}.frame{width:94%}#metrics>div+div{padding-left:9px}#metrics .num.long{font-size:15px}.pub strong{font-size:17px}.tag{font-size:9px}.step,.exercise{font-size:13px}#context{font-size:14px}footer{display:block}footer span{display:block}}@media(max-width:510px){#controls{display:flex}.tag{display:none}#metrics small{font-size:11px}#metrics .num{font-size:16px}#metrics>div{padding:0 4px}#metrics>div+div{padding-left:5px}#metrics .num small{display:block}.chart{padding:14px}h1{font-size:25px}}
+@media print{aside,.buttons,header a,.text{display:none}.page{display:block}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body data-offline>
+<header><div class="frame"><div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2L30 8V17Q29 28 16 34Q3 28 2 17V8Z" stroke="#61ddc3" fill="none" stroke-width="2"/><path stroke="#61ddc3" stroke-width="2" fill="none" d="M2 17H10L13 12L17 23L20 17H30"/></svg>CyberLab</div>
+<div class="pub"><strong>Cybersecurity Engineering of AI Systems in Industrial Applications</strong><small>Kim Phuc Tran &nbsp; / &nbsp; ENSAIT · Université de Lille · GEMTEX &nbsp; / &nbsp; Elsevier</small></div>
+<span hidden id="python"></span></div></header>
+<div class="frame page">
+<aside><div class="label" id="counter"></div><div id="groups"></div><div class="rule"></div><div class="label" id="groupName"></div><div id="cases"></div></aside>
+<main>
+<div class="line"><span class="label" id="section"></span><span class="tag">Teaching simulation</span></div>
+<h1 id="title"></h1><p id="context"></p>
+<div class="grid">
+<div class="panel parameters"><div class="line"><h2>Experiment</h2><button class="text" id="reset">↺ Reset</button></div><div id="controls"></div>
+<div class="buttons"><button id="pin">Pin run</button><button id="export">Export JSON ↓</button></div></div>
+<div class="panel chart"><div id="metrics"></div><div class="line chartTop"><h2 id="chartTitle"></h2><span id="unit"></span></div><div id="legend"></div><div id="plot"></div></div>
+</div>
+<div class="grid lower"><div id="verdict" aria-live="polite"></div><div class="panel trace"><div class="line"><h2>Decision trace</h2><small>Evidence at this setting</small></div><div id="steps"></div></div></div>
+<div id="delta" hidden></div>
+<div class="exercise"><b>Try it</b><span id="exercise"></span></div>
+<details id="details"><summary>Model &amp; assumptions</summary><p id="formula"></p><p id="note"></p></details>
+<footer>Local calculations · No live systems connected <span>CyberLab &nbsp; / &nbsp; Kim Phuc Tran</span></footer>
+</main></div>
+<script>const catalog=[];function register(c){catalog.push(c)}</script>
+<script>
+// The same transparent score is used for the proposed and retained models.
+register({
+ id:'bridge',short:'XAI × HCLM',section:'4.5 / 8.7 / 11.6',group:'Learning',
+ title:'Can a better fit hide a fault?',
+ context:'A cold store changes its load. A proposed update fits the new observations, but operators need the alarm to survive a separate warming test.',
+ exercise:'Pin this run. Set λ to 1.8, then grant reviewer approval. Which step actually changes the active score?',
+ controls:[['Thermal deviation','°C',0,8,0.1,4],['Sensor disagreement','°C',0,4,.1,1.6],['Risk weight λ','×',0,4,.1,.4],['Reviewer approval','',0,1,1,0]],
+ run([t,s,lambda,sign]){
+   const w=.7, eta=.5, theta=w-eta*((w-.32)+.1*w/(1+w*w)+.1*(w-.6)+lambda*(w-.85));
+   const score=(a,x,y)=>a*x/5+.3*y/2;
+   const check=a=>score(a,5,1);
+   const fit=a=>(a-.32)**2/2;
+   const valid=theta>=0 && theta<=1 && fit(theta)<fit(w), protectedCase=check(theta)>=.75;
+   const admit=valid&&protectedCase&&!!sign, used=admit?theta:w, f=x=>x.toFixed(3);
+   const sample=Array.from({length:33},(_,i)=>i/4);
+   return {
+     status:admit?'pass':valid&&protectedCase?'review':'hold',
+     verdict:admit?'Update approved':!valid?'Fit test failed':!protectedCase?'Fault would be missed':'Awaiting human approval',
+     reason:admit?'The candidate passed the checks. The score now uses the approved weight.':!valid?'Keep the installed weight. The candidate must improve task loss and remain within [0, 1].':!protectedCase?'Keep the installed weight. The candidate falls below 0.75 on the protected warming test.':'The candidate passes both tests. The installed model stays active until the reviewer agrees.',
+     metrics:[['Active score',f(score(used,t,s)),''],['Candidate weight',f(theta),''],['Fault test',f(check(theta)),'']],
+     plot:{title:'Alarm response at the selected disagreement',x:'Thermal deviation (°C)',unit:'score',labels:sample.map(String),lines:[['Installed',sample.map(x=>score(w,x,s))],['Candidate',sample.map(x=>score(theta,x,s))],['Alarm',sample.map(()=>.75)]]},
+     steps:[['XAI by design',f(used*t/5)+' thermal + '+f(.3*s/2)+' disagreement = '+f(score(used,t,s))+' · '+(score(used,t,s)>=.75?'alarm':'below alarm'),null],['HCLM step','Task loss '+f(fit(w))+' → '+f(fit(theta))+' · fault test '+f(check(theta))+(protectedCase?' ≥ ':' < ')+'0.750',valid&&protectedCase],['Release', (sign?'Approved':'Unsigned')+' · '+(admit?'candidate activated':'original retained')+' · weight '+f(used),admit]],
+     formula:'Score = w × ΔT / 5 + 0.30 × ΔS / 2     •     w′ = w − 0.5 ∇F(w)',
+     note:'The protected test fixes ΔT = 5 °C and ΔS = 1 °C independently of the plotted slice. The decision concerns a model update only. No equipment is controlled.',
+     details:'One HCLM step starts at w = 0.70. F = ½(w − 0.32)² + 0.05 ln(1 + w²) + 0.05(w − 0.60)² + ½λ(w − 0.85)². The four terms measure task error, a representation surrogate, structural deviation and a risk surrogate. The hard fault test remains separate. These normalisation scales and coefficients are illustrative.',
+     gradients:{task:w-.32,information:.1*w/(1+w*w),structure:.1*(w-.6),risk:lambda*(w-.85)},activeWeight:used
+   }
+ }
+});
+register({
+ id:'risk',short:'Information vs risk',group:'Learning',section:'D.8',
+ title:'When compression raises risk',context:'An information objective can improve while a protected quantity deteriorates. Follow the proposed descent path before deciding whether to keep the update.',
+ exercise:'Begin at θ = 1 and set the step to 0.20. Compare the direction of the two curves. What changes if the initial value exceeds 2?',
+ controls:[['Initial θ','',.1,3,.1,1],['Step size η','',0,1.5,.05,.2],['Risk ceiling','',0,2,.005,.55]],
+ run([a,step,limit]){
+  const phi=x=>.5*Math.log1p(x*x),risk=x=>.5*(x-2)**2,g=a/(1+a*a),x=a-step*g;
+  const h=Array.from({length:31},(_,i)=>step*i/30),ok=risk(x)<=limit,dec=phi(x)<phi(a),f=n=>n.toFixed(4);
+  return {status:ok&&dec?'pass':!ok?'hold':'review',verdict:!ok?'Risk limit exceeded':dec?'Step meets both tests':'No information gain',
+   reason:'Information '+f(phi(a))+' → '+f(phi(x))+'. Risk '+f(risk(a))+' → '+f(risk(x))+'. Both tests refer to the end of one proposed step.',
+   metrics:[['Candidate θ',f(x),''],['Information',f(phi(x)),''],['Risk',f(risk(x)),'']],
+   plot:{title:'Two objectives along the trial step',unit:'value',x:'Fraction of step (%)',labels:h.map((_,i)=>String(Math.round(i*100/30))),lines:[['Information',h.map(v=>phi(a-v*g))],['Risk',h.map(v=>risk(a-v*g))],['Ceiling',h.map(()=>limit)]]},
+   steps:[['Gradient','Information derivative '+f(g)+' · risk derivative '+f(a-2),null],['Descent','Change in information '+f(phi(x)-phi(a)),dec],['Risk check',f(risk(x))+(ok?' ≤ ':' > ')+f(limit),ok]],
+   formula:'θ′ = θ − ηθ / (1 + θ²)     •     Φ = ½ ln(1 + θ²)     •     V = ½(θ − 2)²',
+   note:'A single frozen direction is sampled along the step. The extra risk ceiling illustrates an independent acceptance test.'}
+ }
+});
+
+</script><script>
+// CyberLab • Learning and interpretable decisions.
+// All incident values are teaching fixtures. No request reaches a real asset.
+(() => {
+  'use strict';
+  const f = (x, digits = 2) => (Math.abs(x) < 0.5 * 10 ** -digits ? 0 : x).toFixed(digits);
+  const group = 'Learning';
+
+  register({
+    id: 'xai', section: '4.5', group, short: 'XAI by design',
+    title: 'What drove the cooling alert?',
+    context: 'A cold room is warming under load. This additive monitor displays the exact contribution of each measured concept to its score.',
+    exercise: 'Set the temperature excess to zero. Can the other terms alone reach the default review threshold?',
+    controls: [
+      ['Temperature excess', '°C', 0, 4, 0.1, 3.2],
+      ['Flow deficit', '%', 0, 40, 1, 20],
+      ['Missing frames', 'of 10', 0, 10, 1, 4],
+      ['Review threshold', 'pts', 30, 95, 1, 65]
+    ],
+    run([temp, flow, gaps, limit]) {
+      // Values above the current load reference, below target flow and missing in a ten-frame window.
+      const terms = [['Baseline', 10], ['Heat', 50 * temp / 4], ['Flow', 25 * flow / 40], ['Gaps', 15 * gaps / 10]];
+      const score = terms.reduce((a, [, value]) => a + value, 0);
+      const review = score >= limit - 1e-10;
+      const noHeat = score - terms[1][1];
+      return {
+        status: review ? 'review' : 'pass',
+        verdict: review ? 'Request operator review' : 'Continue monitoring',
+        reason: review
+          ? 'The score reaches the review line. Check the process and sensor records before attributing a cause.'
+          : 'The score is below the review line. Independent protection remains active.',
+        metrics: [['Alert score', score, 'pts'], ['Review line', limit, 'pts'], ['Score − line', score - limit, 'pts']],
+        plot: {title: 'How the score adds up', unit: 'pts', bars: terms},
+        steps: [
+          ['Normalise inputs', 'Heat ' + f(temp / 4) + ' · Flow ' + f(flow / 40) + ' · Missing frames ' + f(gaps / 10), null],
+          ['Add contributions', terms.map(t => f(t[1])).join(' + ') + ' = ' + f(score) + ' points', null],
+          ['Remove heat term', 'The score would be ' + f(noHeat) + ' points with the other inputs fixed.', null]
+        ],
+        formula: 'Score = 10 + 50 × (excess / 4) + 25 × (deficit / 40) + 15 × (missing / 10)',
+        note: 'Excess is relative to expected temperature at this load. Deficit is relative to target flow. The weights and ranges are illustrative. A score is not a probability.'
+      };
+    }
+  });
+
+  register({
+    id: 'fidelity', section: '4.4', group, short: 'Explanation audit',
+    title: 'Can the score hide a change?',
+    context: 'Heat and communication irregularity share equal weight. Exchange their values while the displayed explanation stays fixed. The score remains 0.50.',
+    exercise: 'Change the heat share from 20% to 80%. Is the displayed explanation still faithful? Then match the display to the current reading.',
+    controls: [
+      ['Heat share', '%', 0, 100, 1, 20],
+      ['Displayed heat share', '%', 0, 100, 1, 20],
+      ['Grant current', '', 0, 1, 1, 1],
+      ['Request matches', '', 0, 1, 1, 1]
+    ],
+    run([current, shown, grant, matching]) {
+      const c = current / 100, d = shown / 100;
+      const score = 0.5 * c + 0.5 * (1 - c);
+      const distance = (a, b) => Math.hypot(a - b, (1 - a) - (1 - b));
+      const fit = distance(d, c), drift = distance(d, 0.8);
+      const faithful = fit <= 1e-12, stable = drift <= 0.5, permission = Boolean(grant && matching);
+      const status = !faithful || !permission ? 'hold' : stable ? 'pass' : 'review';
+      const reasons = [];
+      if (!faithful) reasons.push('The display disagrees with the model.');
+      if (!grant) reasons.push('The grant is stale.');
+      if (!matching) reasons.push('The request differs from the grant.');
+      if (faithful && !stable) reasons.push('The explanation has drifted.');
+      return {
+        status,
+        verdict: status === 'hold' ? 'Withhold advisory' : stable ? 'Accept advisory' : 'Reassess the change',
+        reason: reasons.join(' ') || 'The display matches the recomputed explanation, stays within the review limit and carries current approval.',
+        metrics: [['Model score', f(score), ''], ['Display error', f(fit, 4), ''], ['Reference shift', f(drift, 4), '']],
+        plot: {title: 'Share assigned to heat', unit: '%', bars: [['Reference', 80], ['Recomputed', current], ['Displayed', shown]]},
+        steps: [
+          ['Display fidelity', 'Distance to the recomputed pair is ' + f(fit, 4) + ' (tolerance 10⁻¹²).', faithful],
+          ['Reference check', 'Distance to the 80/20 split is ' + f(drift, 4) + ' (limit 0.50).', stable],
+          ['Permission', (grant ? 'Current' : 'Expired') + ' grant · ' + (matching ? 'same' : 'different') + ' request · scope and physical checks pass.', permission]
+        ],
+        formula: 'Score = ½[heat + (1 − heat)]  ·  Distance between two shares a and b = √2 × |a − b|',
+        note: 'Shares are fractions in the formula. This controlled swap tests the display against a known calculation. A review does not change the plant.'
+      };
+    }
+  });
+
+  register({
+    id: 'hclm', section: '8.7', group, short: 'HCLM update',
+    title: 'Which learning step preserves the fault signal?',
+    context: 'Human-Centered Learning Mechanics (HCLM) makes the proposed update inspectable. An engineer sets a minimum response to a unit fault before training.',
+    exercise: 'Lower β until the candidate meets the response floor. Reset β and try a smaller step. Which change preserves more of the signal?',
+    controls: [
+      ['Information weight β', '', -1, 1, 0.05, 0.45],
+      ['Risk weight λ', '', 0, 2, 0.05, 0.6],
+      ['Step size η', '', 0.05, 1, 0.05, 0.5],
+      ['Response floor', '', 0.5, 1, 0.05, 0.75]
+    ],
+    run([beta, lambda, rate, floor]) {
+      // z = θx with unit sample variance in x. A positive β favours a smaller log-volume.
+      const loss = t => (t - 0.5) ** 2 / 2;
+      const energy = t => loss(t) + beta * Math.log(t * t + 0.25) / 2 +
+        0.1 * t * t / 2 + lambda * (t - 1.5) ** 2 / 2;
+      const initial = 1;
+      const derivatives = [
+        ['Task', initial - 0.5],
+        ['Information', beta * initial / (initial ** 2 + 0.25)],
+        ['Structure', 0.1 * initial],
+        ['Risk', lambda * (initial - 1.5)]
+      ];
+      const changes = derivatives.map(([term, value]) => [term, -rate * value]);
+      const move = changes.reduce((acc, [, value]) => acc + value, 0);
+      const candidate = initial + move;
+      const progress = loss(initial) - loss(candidate);
+      const decrease = energy(initial) - energy(candidate);
+      const taskOK = progress > 1e-12, objectiveOK = decrease > 1e-12, protectedOK = candidate >= floor - 1e-12;
+      const eligible = taskOK && objectiveOK && protectedOK;
+      return {
+        status: eligible ? 'pass' : 'hold',
+        verdict: eligible ? 'Advance to calibration' : 'Keep the current gain',
+        reason: !protectedOK ? 'The candidate would attenuate the protected signal below the human-set floor.'
+          : !taskOK ? 'The candidate fails the strict task improvement test.'
+          : !objectiveOK ? 'The full objective fails to decrease at the proposed step size.'
+          : 'Both losses decrease and the unit fault remains visible above or at the floor. Release still requires separate approval.',
+        metrics: [['Proposed gain', f(candidate, 3), ''], ['Response floor', f(floor), ''], ['Retained gain', f(eligible ? candidate : initial, 3), '']],
+        plot: {title: 'Signed contributions to the HCLM step', unit: 'Δθ', bars: [...changes, ['Net step', move]]},
+        steps: [
+          ['Task loss', f(loss(initial), 4) + ' → ' + f(loss(candidate), 4) + ' · target gain 0.50', taskOK],
+          ['Full objective', f(energy(initial), 4) + ' → ' + f(energy(candidate), 4) + ' · must decrease', objectiveOK],
+          ['Protected response', 'Unit fault × ' + f(candidate, 3) + ' gives a margin of ' + f(candidate - floor, 3) + '.', protectedOK]
+        ],
+        formula: '2F(θ) = (θ − 0.5)² + β ln(θ² + 0.25) + 0.1θ² + λ(θ − 1.5)²  ·  θ′ = 1 − η F′(1)',
+        note: 'Scalar teaching model with unit input variance. Gain θ scales the signal. Log-volume measures spread. The risk term favours gain 1.5 and the floor is a separate constraint.'
+      };
+    }
+  });
+
+  register({
+    id: 'promotion', section: '9.6', group, short: 'Governed action',
+    title: 'Does a feasible setting have permission?',
+    context: 'A cooling model proposes the closest permitted setting to its target. An operator must check the model release, the exact grant and the evidence at execution.',
+    exercise: 'Age the measurement by two more seconds. Then reset it and revoke the grant. Which check changes while the proposal stays fixed?',
+    controls: [
+      ['Preferred setting', '°C', 2, 8, 0.1, 8],
+      ['Reading age', 's', 0, 10, 1, 2],
+      ['Model release approved', '', 0, 1, 1, 1],
+      ['Exact grant valid', '', 0, 1, 1, 1]
+    ],
+    run([target, age, approved, grant]) {
+      const proposed = Math.max(3, Math.min(5, target));
+      const upper = elapsed => (780 + 5 * (elapsed + 2)) / 100;
+      const bound = upper(age), thermal = bound <= 8;
+      const times = Array.from({length: 11}, (_, i) => i);
+      const admitted = Boolean(approved && grant && thermal);
+      const blockers = [];
+      if (!approved) blockers.push('model approval missing');
+      if (!grant) blockers.push('no valid grant for this setting');
+      if (!thermal) blockers.push('temperature bound above 8 °C');
+      return {
+        status: admitted ? 'pass' : 'hold',
+        verdict: admitted ? 'Admit simulated request' : 'Withhold the request',
+        reason: admitted ? 'All three checks pass for the proposed setting in this simulated transaction.'
+          : 'Request blocked — ' + blockers.join(' · ') + '.',
+        metrics: [['Proposal', proposed, '°C'], ['Upper bound', bound, '°C'], ['Headroom', 8 - bound, '°C']],
+        plot: {title: 'Temperature bound by reading age', unit: '°C', x: 'Reading age (s)',
+          lines: [['Upper bound', times.map(upper)], ['Limit', times.map(() => 8)]], labels: times.map(String)},
+        steps: [
+          ['Model promotion', approved ? 'Calibration accepted and release approved.' : 'No approved calibration and release record.', Boolean(approved)],
+          ['Exact operation', (grant ? 'Valid' : 'Missing or expired') + ' grant for the proposed ' + f(proposed) + ' °C setting.', Boolean(grant)],
+          ['Physical evidence', '7.60 + 0.20 + 0.05 × (' + age + ' + 2) = ' + f(bound) + ' °C · maximum 8.00 °C', thermal]
+        ],
+        formula: 'Proposal = min(5, max(3, target))  ·  Upper bound = reading + error + warming rate × (age + delay)',
+        note: 'This example assumes a 2 s delay and a warming bound of 0.05 °C/s. The setting is distinct from the estimated temperature. No command leaves the exercise.'
+      };
+    }
+  });
+
+  register({
+    id: 'federation', section: '2.5', group, short: 'Federated learning',
+    title: 'Whose data shapes the shared correction?',
+    context: 'Two sites estimate different temperature offsets. A coordinator receives local means and sample counts. A pooled correction can increase error at one site.',
+    exercise: 'Move the sample share of site A towards 50%. Does the worst local error fall as the pooled estimate moves away from A?',
+    controls: [
+      ['Site A offset', '°C', -2, 2, 0.1, 1.2],
+      ['Site B offset', '°C', -2, 2, 0.1, -0.4],
+      ['Site A sample share', '%', 5, 95, 5, 85],
+      ['Local error limit', '°C', 0.1, 2, 0.05, 0.9]
+    ],
+    run([a, b, weight, cap]) {
+      const w = weight / 100;
+      const pooled = w * a + (1 - w) * b;
+      const errors = [Math.abs(a - pooled), Math.abs(b - pooled)];
+      const valid = errors.map(e => e <= cap + 1e-10);
+      const feasible = Math.abs(a - b) <= 2 * cap + 1e-10;
+      const ok = valid.every(Boolean);
+      return {
+        status: ok ? 'pass' : feasible ? 'review' : 'hold',
+        verdict: ok ? 'Both sites within limit' : feasible ? 'Reassess the shared offset' : 'No common offset fits',
+        reason: ok ? 'Both sites meet the local bias bound on these inputs. Check the new calibration before release.'
+          : feasible ? 'The weighted mean misses a site limit. The midpoint satisfies both bounds in this example.'
+          : 'The site offsets are more than two error limits apart. No single offset can satisfy both sites.',
+        metrics: [['Shared offset', pooled, '°C'], ['Worst local error', Math.max(...errors), '°C'], ['Best worst error', Math.abs(a-b)/2, '°C']],
+        plot: {title: 'Absolute residual bias by site', unit: '°C', bars: [['A before', Math.abs(a)], ['A after', errors[0]], ['B before', Math.abs(b)], ['B after', errors[1]], ['Limit', cap]]},
+        steps: [
+          ['Federated mean', weight + '% × ' + f(a) + ' + ' + (100-weight) + '% × ' + f(b) + ' = ' + f(pooled, 3) + ' °C', null],
+          ...errors.map((e, i) => ['Site ' + (i ? 'B' : 'A'), 'Residual bias magnitude ' + f(e, 3) + ' °C · limit ' + f(cap) + ' °C', valid[i]])
+        ],
+        formula: 'Shared offset = wA + (1 − w)B  ·  Smallest possible worst error = |A − B| / 2',
+        note: 'This one-round calculation compares mean biases. A site can differ because of its operating conditions. Sharing local estimates alone does not guarantee privacy.'
+      };
+    }
+  });
+})();
+
+</script><script>
+/* Offline teaching models. No command, release or alert reaches an external system. */
+(() => {
+  const group = 'Operations';
+  const seq = (n, fn) => Array.from({length: n}, (_, i) => fn(i));
+  const fix = (x, digits = 2) => (Math.abs(x) < 1e-10 ? 0 : x).toFixed(digits);
+  const stamp = xs => xs.map(x => String(Number(x.toFixed(2))));
+  const line = (xs, y) => xs.map(() => y);
+
+  register({
+    id: 'vehicle', section: '2.9', group, short: 'Vehicle stop',
+    title: 'Who can initiate a protective stop?',
+    context: 'A vehicle detects an object before it can classify it. A reviewer must establish whether an independent protective path can still respond in time.',
+    exercise: 'Increase the classification delay beyond the deadline. Why can a separately authorised path still meet the timing test?',
+    controls: [
+      ['Time budget', 's', 1, 7, 0.1, 3.5],
+      ['Classification delay', 's', 0, 5, 0.1, 2.2],
+      ['Operator reaction', 's', 0.2, 4, 0.1, 1.4],
+      ['Protection authorised', '', 0, 1, 1, 1]
+    ],
+    run([budget, delay, reaction, auth]) {
+      const actuator = 0.3, detectionCheck = 0.2;
+      const assisted = delay + reaction + actuator;
+      const independent = detectionCheck + actuator;
+      const selected = auth ? Math.min(assisted, independent) : assisted;
+      const pass = budget > selected + 1e-10, assistedFits = budget > assisted + 1e-10;
+      return {
+        status: pass ? 'pass' : 'hold',
+        verdict: pass ? 'Response fits the budget' : 'Response deadline missed',
+        reason: !pass ? 'The available route cannot initiate protection before the deadline. Detection alone gives no timing guarantee.'
+          : auth && !assistedFits ? 'Only the independent route meets the deadline. It can act on verified occupancy before the class is known.'
+          : 'The operator route fits the assumed budget if attention and reaction time hold.',
+        metrics: [['Operator path', assisted, 's'], ['Earliest response', selected, 's'], ['Time left', budget - selected, 's']],
+        plot: {title: 'Time to effective response', unit: 's',
+          bars: [['Time budget', budget], ['Operator path', assisted], [auth ? 'Independent' : 'If authorised', independent]]},
+        steps: [
+          ['Operator path', fix(delay, 1) + ' s to classify + ' + fix(reaction, 1) + ' s to react + 0.3 s actuation.', assistedFits],
+          ['Local authority', auth ? 'Occupancy check takes 0.2 s, followed by 0.3 s actuation.' : 'The independent route has no authority in this scenario.', !!auth],
+          ['Time test', 'Earliest response at ' + fix(selected) + ' s against a ' + fix(budget) + ' s deadline.', pass]
+        ],
+        formula: 'Admit a timing claim only when the earliest authorised response takes less than the available time.',
+        note: 'Hypothetical timing budget from detection to brake onset. This exercise neither reconstructs the Tempe collision nor estimates stopping distance.'
+      };
+    }
+  });
+
+  register({
+    id: 'robot', section: '11.10', group, short: 'Warehouse robot',
+    title: 'Does the robot still have room to stop?',
+    context: 'The warehouse planner proposes a speed. The robot must check the age of its observation, its possible acceleration and its local permission.',
+    exercise: 'Set acceleration to zero. At 1.5 m/s, compare delays of 0.25 s and 0.55 s. Return to 0.25 s and allow 0.4 m/s². What changes?',
+    controls: [
+      ['Initial speed', 'm/s', 0, 2.5, 0.05, 1.5],
+      ['Response bound', 's', 0, 1, 0.05, 0.25],
+      ['Acceleration bound', 'm/s²', 0, 1, 0.1, 0.4],
+      ['Current permission', '', 0, 1, 1, 1]
+    ],
+    run([v, delay, accel, auth]) {
+      const brake = 0.75, reserve = 0.25, clearance = 2.30;
+      const distance = (d, a) => v * d + a * d * d / 2 + (v + a * d) ** 2 / (2 * brake) + reserve;
+      const need = distance(delay, accel), margin = clearance - need;
+      const fits = margin >= -1e-10, pass = fits && !!auth;
+      const times = seq(21, i => i / 20);
+      return {
+        status: pass ? 'pass' : 'hold',
+        verdict: pass ? 'Motion bound satisfied' : 'Withhold motion permission',
+        reason: !fits ? 'Required clearance exceeds the 2.30 m corridor by ' + fix(-margin, 3) + ' m. A current grant cannot restore the missing space.'
+          : !auth ? 'The distance bound holds, but the motion grant is no longer current.' : 'Both checks pass under the stated assumptions. Local protection retains priority.',
+        metrics: [['Required', fix(need, 3), 'm'], ['Remaining', fix(margin, 3), 'm'], ['Brake entry', v + accel * delay, 'm/s']],
+        plot: {title: 'Clearance needed as response slows', unit: 'm', x: 'Delay (s)', labels: stamp(times),
+          lines: [['With acceleration', times.map(t => distance(t, accel))], ['Fixed speed', times.map(t => distance(t, 0))], ['Available', line(times, clearance)]]},
+        steps: [
+          ['Before braking', fix(v * delay + accel * delay ** 2 / 2, 3) + ' m travelled during the ' + fix(delay) + ' s response interval.', null],
+          ['Clearance', fix((v + accel * delay) ** 2 / (2 * brake), 3) + ' m for braking plus a 0.25 m reserve and pre-braking travel.', fits],
+          ['Permission', auth ? 'The route and command are current.' : 'The route or command needs renewed approval.', !!auth]
+        ],
+        formula: 'd = vΔ + aΔ²/2 + (v + aΔ)²/(2b) + 0.25 m, with braking deceleration b = 0.75 m/s².',
+        note: 'Straight path and stationary obstacle. The delay includes observation age once. This teaching bound cannot establish real vehicle safety.'
+      };
+    }
+  });
+
+  register({
+    id: 'cooling', section: '10.6', group, short: 'Cold chain',
+    title: 'Can cooling resume before the limit?',
+    context: 'The French refrigeration case in §2.8 motivates a separate thermal model. A trusted probe may read low while a remote review adds delay.',
+    exercise: 'Compare 5 min of review and 1 min of actuation with a pre-approved local response of 0 min and 0.25 min. How much time is recovered?',
+    controls: [
+      ['Warming constant', 'min', 12, 50, 1, 30],
+      ['Sampling interval', 'min', 0.25, 3, 0.25, 1],
+      ['Review delay', 'min', 0, 7, 0.25, 5],
+      ['Actuation delay', 'min', 0.25, 2, 0.25, 1]
+    ],
+    run([tau, sample, review, actuator]) {
+      const warm = t => 24 - 20 * Math.exp(-t / tau);
+      const crossing = c => tau * Math.log(20 / (24 - c));
+      const alarm = crossing(6.3), limit = crossing(8), delay = review + actuator;
+      const aligned = Math.ceil(alarm / sample) * sample;
+      const restore = aligned + delay;
+      const margin = limit - (alarm + sample + delay);
+      const peak = warm(restore);
+      const pass = margin > 1e-10;
+      const ts = seq(81, i => i / 4);
+      const curve = t => t <= restore ? warm(t) : 4 + (peak - 4) * Math.exp(-(t - restore) / 12);
+      return {
+        status: pass ? 'pass' : peak >= 8 ? 'hold' : 'review',
+        verdict: pass ? 'Timing bound satisfied' : peak >= 8 ? 'Limit reached' : 'Sampling phase matters',
+        reason: pass ? 'Even a full sampling interval leaves time for review and actuation before 8 °C.'
+          : peak >= 8 ? 'With samples aligned to minute zero, the simulated temperature reaches the limit before or at restoration.'
+          : 'Aligned sampling avoids the limit, but a full sampling interval would consume the available time.',
+        metrics: [['Limit time', limit, 'min'], ['Worst margin', margin, 'min'], ['Aligned peak', peak, '°C']],
+        plot: {title: 'Temperature after cooling loss', unit: '°C', x: 'Minutes', labels: stamp(ts),
+          lines: [['Aligned response', ts.map(curve)], ['No response', ts.map(warm)], ['Limit', line(ts, 8)]]},
+        steps: [
+          ['Probe uncertainty', 'With a 0.3 °C under-read, the 6 °C alarm is reached at ' + fix(alarm) + ' min.', null],
+          ['Aligned samples', 'Alarm at ' + fix(aligned) + ' min. Cooling resumes at ' + fix(restore) + ' min.', restore < limit],
+          ['Any sample phase', 'Response bounded by ' + fix(alarm + sample + delay) + ' min against ' + fix(limit) + ' min.', pass]
+        ],
+        formula: 'T(t) = 24 − 20 exp(−t/τ). Require t(6.3 °C) + sampling interval + review + actuation < t(8 °C).',
+        note: 'Illustrative engineering limit only. Recovery decays towards 4 °C with a 12 min time constant. The margin uses a full sampling wait as in §10.7.'
+      };
+    }
+  });
+
+  register({
+    id: 'orders', section: '11.9', group, short: 'Order release',
+    title: 'Which orders can the factory release?',
+    context: 'An ERP recovery queue contains 100 real orders. The warehouse must reconcile eight missing receipts. Product and shop-floor revisions add a PLM/MES check.',
+    exercise: 'Restore the receiving ledger, then clear the 12 unverified records. How many genuine orders remain blocked? Why do retries add no service?',
+    controls: [
+      ['Master records cleared', 'of 12', 0, 12, 1, 0],
+      ['Repeated requests', 'msgs', 0, 20, 1, 8],
+      ['Ledger restored', '', 0, 1, 1, 1],
+      ['PLM/MES revisions match', '', 0, 1, 1, 1]
+    ],
+    run([cleared, retries, ledger, match]) {
+      // Four earlier releases are benchmark ground truth, hidden from the service when history is unavailable.
+      const prior = 4;
+      const fresh = match ? 72 + cleared + (ledger ? 4 : 0) : 0;
+      const complete = prior + fresh;
+      const pending = 100 - complete;
+      return {
+        status: !match ? 'hold' : !ledger ? 'review' : 'pass',
+        verdict: !match ? 'Hold all new releases' : !ledger ? 'Reconcile missing receipts' : 'Release eligible orders',
+        reason: !match ? 'The product revision and manufacturing record disagree. Earlier valid releases still count.'
+          : !ledger ? 'Eight orders lack trusted receipt history. Others can proceed under the routine uniqueness check.'
+          : 'Four uncertain orders were already fulfilled. Four qualify for release. Eight revoked permissions stay blocked.',
+        metrics: [['Messages', 112 + retries, ''], ['New releases', fresh, ''], ['Service rate', complete, '%']],
+        plot: {title: 'Genuine orders by shift end', unit: 'orders',
+          bars: [['Already served', prior], ['Newly served', fresh], ['Still due', pending]]},
+        steps: [
+          ['ERP validation', 'Reject 12 fabricated requests. Hold 8 revoked and ' + (12 - cleared) + ' unverified orders.', null],
+          ['Production revision', match ? 'The approved PLM revision matches the MES record.' : 'Shop-floor and product records differ.', !!match],
+          ['Recipient ledger', (ledger ? 'Eight receipts resolved. ' : 'Eight await reconciliation. ') + retries + ' retries yield zero extra effects.', !!ledger]
+        ],
+        formula: 'New release = current approval ∧ matching revision ∧ known recipient history ∧ zero earlier releases.',
+        note: 'One indivisible release per order. The PLM/MES gate extends the ERP example. Service includes four prior effects known to the evaluator even when receipts are missing.'
+      };
+    }
+  });
+
+  register({
+    id: 'icsnad', section: '10.8', group, short: 'ICS-NAD evidence',
+    title: 'What does a traffic alarm authorise?',
+    context: 'A flow monitor raises a review request. A separate local policy checks that the proposed response still matches an approved, current operation.',
+    exercise: 'Raise the deviation above the alarm threshold, then withdraw approval. Does the score change when the proposed response loses authority?',
+    controls: [
+      ['Feature 5 deviation', 'scaled', 1, 10, 0.25, 7],
+      ['Frozen threshold', 'score', 1, 6, 0.25, 3],
+      ['Operation matches', '', 0, 1, 1, 1],
+      ['Current approval', '', 0, 1, 1, 0]
+    ],
+    run([peak, threshold, match, auth]) {
+      const deviations = [0.4, 1.1, 0.7, 2.2, peak];
+      const top = deviations.slice().sort((a, b) => b - a).slice(0, 3);
+      const score = top.reduce((a, b) => a + b, 0) / 3;
+      const alert = score > threshold + 1e-10;
+      const effect = alert && !!match && !!auth;
+      return {
+        status: !alert ? 'review' : effect ? 'pass' : 'hold',
+        verdict: !alert ? 'No request generated' : effect ? 'Simulated request admitted' : 'Request blocked',
+        reason: !alert ? 'The score does not exceed the threshold. No operation is proposed in this exercise.'
+          : !match ? 'The proposed operation differs from the approved one. A score cannot authorise the change.'
+          : !auth ? 'There is enough evidence for review, but no current permission for a simulated action.'
+          : 'The alarm triggered a proposal. Independent checks admit one inert local effect.',
+        metrics: [['Flow score', score, ''], ['Threshold', threshold, ''], ['Local effects', effect ? 1 : 0, '']],
+        plot: {title: 'Absolute scaled deviations', unit: 'scaled', bars: deviations.map((d, i) => ['Feature ' + (i + 1), d])},
+        steps: [
+          ['Top three', 'Mean of ' + top.map(x => fix(x)).join(', ') + ' gives ' + fix(score) + '.', null],
+          ['Alarm', fix(score) + (alert ? ' exceeds ' : ' does not exceed ') + fix(threshold) + '.', alert],
+          ['Authority', (match ? 'Operation matches. ' : 'Operation mismatch. ') + (auth ? 'Approval current.' : 'Approval missing or revoked.'), !!match && !!auth]
+        ],
+        formula: 'Score = mean of the three largest absolute scaled deviations. Effect = alarm ∧ match ∧ current approval.',
+        note: 'Synthetic features illustrate the ICS-NAD comparator. The cut-off is a teaching input. No raw capture is loaded and no network or device is contacted.'
+      };
+    }
+  });
+
+  // Normal CDF via the standard five-coefficient approximation, for nonnegative z.
+  function phi(z) {
+    if (z === 0) return 0.5;
+    const t = 1 / (1 + 0.2316419 * z);
+    const poly = t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return 1 - Math.exp(-z * z / 2) * poly / Math.sqrt(2 * Math.PI);
+  }
+
+  register({
+    id: 'diagnosis', section: '10.4', group, short: 'Sensor diagnosis',
+    title: 'Can a second sensor identify the shift?',
+    context: 'A physical change and a primary sensor offset produce identical primary readings. A trusted second channel can separate the two explanations.',
+    exercise: 'Try 110 paired readings at the default noise level. Remove the trusted second channel. Why does averaging more primary readings fail?',
+    controls: [
+      ['Offset b', 'units', 0, 0.8, 0.01, 0.2],
+      ['Sensor noise σ', 'units', 0.1, 1, 0.05, 0.45],
+      ['Window W', 'pairs', 1, 200, 1, 110],
+      ['Trusted second channel', '', 0, 1, 1, 1]
+    ],
+    run([offset, noise, window, trusted]) {
+      const accuracy = n => 100 * phi(offset * Math.sqrt(n) / (2 * Math.SQRT2 * noise));
+      const achieved = trusted ? accuracy(window) : 50;
+      const pass = achieved >= 95;
+      const ns = seq(window + 1, i => i);
+      return {
+        status: pass ? 'pass' : 'review',
+        verdict: pass ? 'Accuracy target reached' : 'Target remains unmet',
+        reason: !trusted ? 'Only the primary channel is eligible. Its distribution is identical under the two hypotheses.'
+          : !offset ? 'With zero offset the hypotheses coincide, even with a second channel.'
+          : 'The Gaussian model gives ' + fix(achieved) + '% expected accuracy at ' + window + ' pairs against a 95% teaching target.',
+        metrics: [['Expected accuracy', achieved, '%'], ['Gain', achieved - 50, 'pp'], ['Primary only', 50, '%']],
+        plot: {title: 'Diagnostic accuracy by sample count', unit: '%', x: 'Pairs', labels: stamp(ns),
+          lines: [[trusted ? 'Paired' : 'If trusted', ns.map(accuracy)], ['Primary only', line(ns, 50)], ['Target', line(ns, 95)]]},
+        steps: [
+          ['Channel trust', trusted ? 'The difference cancels a shared physical shift.' : 'Only the primary measurement remains usable.', !!trusted],
+          ['Decision threshold', trusted ? 'Use the midpoint b/2 = ' + fix(offset / 2, 3) + ' between the two difference means.' : 'No primary-only threshold distinguishes the two mechanisms.', null],
+          ['Expected performance', fix(achieved) + '% correct under equal priors and equal costs.', pass]
+        ],
+        formula: 'Paired accuracy = Φ(b√W / (2√2 σ)). Primary-only accuracy = ½.',
+        note: 'Independent Gaussian errors, equal channel noise and a known change window. The curve at zero pairs starts at chance. The target is illustrative.'
+      };
+    }
+  });
+})();
+
+</script><script>
+// CyberLab • Book companion, chapters 5, 6, 7, 12 and 14.
+// Each calculation runs on local numbers or flags. No package, message,
+// endpoint, personal record or business transaction is actually processed.
+(() => {
+  const add = spec => register({group:'Assurance', ...spec});
+  const fixed = n => n.toFixed(1);
+
+  add({
+    id:'package', section:'5.6', short:'Generated dependencies',
+    title:'Which dependencies can enter the build?',
+    context:'An AI coding assistant suggests packages. A reviewer must establish the origin, exact identity and permitted use of every component before accepting a build.',
+    exercise:'Set unknown origins to zero. Increase identity mismatches. How many components still qualify for the build?',
+    controls:[
+      ['Proposed packages','',10,60,1,24],
+      ['Unknown origins','',0,10,1,3],
+      ['Identity mismatches','',0,10,1,2],
+      ['Use approved','',0,1,1,1]
+    ],
+    run([n,unknown,mismatch,approved]){
+      // Mismatches are counted only within packages with known origins.
+      const known=n-unknown, changed=Math.min(known,mismatch), matched=known-changed;
+      const eligible=approved?matched:0, ok=eligible===n;
+      return {
+        status:ok?'pass':'hold', verdict:ok?'Build checks satisfied':'Hold the build',
+        reason:ok?'Every package has a recognised origin, matching content and approval for this use.':
+          `${n-eligible} of ${n} packages lack at least one required record. All components are required for this build.`,
+        metrics:[['Proposed',n,''],['Eligible',eligible,''],['Outstanding',n-eligible,'']],
+        plot:{title:'Components passing each check',unit:'packages',bars:[
+          ['Proposed',n],['Origin known',known],['Identity matched',matched],['Use approved',eligible]
+        ]},
+        steps:[
+          ['Origin',`${known} packages resolve through a permitted source.`,unknown===0],
+          ['Build identity',`${changed} of ${known} resolved packages differ from the reviewed content.`,known?changed===0:null],
+          ['Scope',approved?'The intended use is approved for matching components.':'The intended use still requires approval.',!!approved]
+        ],
+        formula:'Eligible = max(0, proposed − unknown origins − mismatches) × approval',
+        note:'The mismatch count is capped at the resolved count. Approval covers all matching items. This exercise assumes separate functional tests have passed.'
+      };
+    }
+  });
+
+  add({
+    id:'echoleak', section:'6.8', short:'EchoLeak · disclosure',
+    title:'Who authorised the outgoing request?',
+    context:'An assistant reads a document to prepare a reply. A separate service may send information outside the workspace. Review permission at the point of disclosure.',
+    exercise:'Keep read access on and remove recipient approval. Compare the number of approved disclosures with the number a read-only check would allow.',
+    controls:[
+      ['Proposed disclosures','',5,50,1,20],
+      ['Outside scope','%',0,100,5,25],
+      ['Read access','',0,1,1,1],
+      ['Recipient approved','',0,1,1,1]
+    ],
+    run([n,out,read,recipient]){
+      const retrieved=n*read, excluded=Math.round(retrieved*out/100), inScope=retrieved-excluded;
+      const released=recipient*inScope, blocked=retrieved-released;
+      return {
+        status:!released?'hold':blocked?'review':'pass',
+        verdict:!read?'Deny retrieval':!recipient?'Withhold disclosure':!released?'No eligible requests':blocked?'Allow scoped subset':'All requests eligible',
+        reason:!read?'No source access was granted. The service has nothing to release.':
+          !recipient?'Permission to retrieve a source does not authorise the proposed recipient.':
+          `${released} requests satisfy both scope and destination rules. The service withholds ${blocked}.`,
+        metrics:[['Retrieved',retrieved,''],['Released',released,''],['Withheld after read',blocked,'']],
+        plot:{title:'Requests allowed by each policy',unit:'requests',bars:[
+          ['Proposed',n],['Read check only',retrieved],['Read + scope',inScope],['All checks',released]
+        ]},
+        steps:[
+          ['Source access',read?'The assistant may read the source.':'Source access is denied.',!!read],
+          ['Permitted purpose',`${excluded} retrieved requests fall outside the approved purpose.`,read?excluded===0:null],
+          ['Recipient',recipient?'The receiving party has explicit approval.':'The proposed destination lacks approval.',read?!!recipient:null]
+        ],
+        formula:'Released = (retrieved − round(retrieved × out-of-scope fraction)) × recipient approval',
+        note:'A synthetic batch shares one source and destination. The EchoLeak example motivates this boundary. The counts do not estimate historical disclosures.'
+      };
+    }
+  });
+
+  add({
+    id:'rollout', section:'6.9', short:'Privileged updates',
+    title:'Can a small pilot disrupt the whole fleet?',
+    context:'An update reaches a pilot group in a 6,000-host estate. A shared identity service can make the effects extend beyond the machines receiving the update.',
+    exercise:'Keep the pilot at 60 hosts. Remove the identity service from that group or enable independent failover. Which exposure changes?',
+    controls:[
+      ['Pilot size','hosts',10,600,10,60],
+      ['Identity host included','',0,1,1,1],
+      ['Independent failover','',0,1,1,0],
+      ['Health confirmed','',0,1,1,1]
+    ],
+    run([pilot,shared,failover,health]){
+      const fleet=6000, cap=300;
+      const affected=shared&&!failover?fleet:pilot;
+      const within=affected<=cap;
+      return {
+        status:!within?'hold':health?'pass':'review',
+        verdict:!within?'Pause expansion':health?'Pilot meets the criteria':'Await health reports',
+        reason:!within?`Exposure exceeds the ${cap}-host limit by ${affected-cap} hosts. `+
+          (affected>pilot?'A dependency links the whole estate.':'The pilot itself is too large.'):
+          health?'Exposure is within the limit and the pilot has positive health evidence. Reassess the next group separately.':
+          'Exposure is bounded, but the pilot still lacks affirmative health reports.',
+        metrics:[['Direct share',100*pilot/fleet,'%'],['Exposed share',100*affected/fleet,'%'],['Additional hosts',affected-pilot,'']],
+        plot:{title:'Potential service exposure',unit:'hosts',bars:[
+          ['Direct update',pilot],['Service exposure',affected],['Exposure limit',cap]
+        ]},
+        steps:[
+          ['Direct group',`${pilot} hosts receive the update, out of ${fleet}.`,pilot<=cap],
+          ['Dependency',!shared?'Shared identity stays outside the pilot.':failover?'An independent service can take over.':'Every host relies on the same identity service.',within],
+          ['Health evidence',health?'The pilot reports are complete.':'Silence does not establish a healthy rollout.',!!health]
+        ],
+        formula:'Exposure = 6,000 if the pilot includes identity without failover, otherwise pilot size',
+        note:'Potential exposure includes the pilot. This simple graph assumes full failover or none. The 5% limit is illustrative. Exposure is a count, not a failure probability.'
+      };
+    }
+  });
+
+  add({
+    id:'logs', section:'7.5', short:'Incomplete logs',
+    title:'Could missing records hide an alarm?',
+    context:'Four batches contain 20 operations each. The recorded violation counts are 1, 1, 1 and 2. An independent counter reveals how many records are missing.',
+    exercise:'Reduce missing records to zero, then increase them to one per batch. With a strict threshold of four, is the alarm decision still certain?',
+    controls:[
+      ['Missing per batch','',0,10,1,3],
+      ['Alarm threshold','',1,12,1,4],
+      ['Reference count','',0,3,0.5,1]
+    ],
+    run([missing,h,k]){
+      const path=extra=>[1,1,1,2].reduce((a,y)=>[...a,Math.max(0,a[a.length-1]+y+extra-k)],[0]);
+      const low=path(0), high=path(missing), first=p=>p.findIndex(x=>x>h);
+      const certain=first(low)>0, possible=first(high)>0;
+      return {
+        status:certain?'hold':possible?'review':'pass',
+        verdict:certain?'Alarm certain':possible?'Alarm unresolved':'No crossing possible',
+        reason:certain?`Even the lower path crosses ${h} by batch ${first(low)}. Review the process.`:
+          possible?`The upper path crosses ${h} in batch ${first(high)}. The recorded path never crosses. Recover the missing records before deciding.`:
+          'Even if every missing operation was a violation, the score would stay at or below the threshold.',
+        metrics:[['Log coverage',100-5*missing,'%'],['Final minimum',low[4],''],['Final maximum',high[4],'']],
+        plot:{title:'Cumulative score bounds',unit:'score',x:'Batch',labels:['0','1','2','3','4'],
+          lines:[['Lower',low],['Upper',high],['Threshold',low.map(()=>h)]]},
+        steps:[
+          ['Missing evidence',`${4*missing} of 80 operations have no recorded outcome.`,!missing],
+          ['Rate bounds',`Between 5 and ${5+4*missing} violations are possible in the 80 operations.`,null],
+          ['Strict crossing',`Peak scores range from ${Math.max(...low)} to ${Math.max(...high)}. The alarm requires a score above ${h}.`,!possible]
+        ],
+        formula:'C₀ = 0, Cⱼ = max(0, Cⱼ₋₁ + violationsⱼ − reference). Alarm if Cⱼ > threshold.',
+        note:'Each missing operation can add zero or one violation. The two paths bound all completions of the records. No distribution for missing outcomes is assumed.'
+      };
+    }
+  });
+
+  add({
+    id:'memory', section:'12.6', short:'Personal memory',
+    title:'Does protection survive a new conversation?',
+    context:'Compare privacy and useful service across 500 synthetic sessions. A recipient can retain information learned in an earlier conversation.',
+    exercise:'Link conversations and check joint exposure. Then turn off the revocation check. How does this affect rightful users?',
+    controls:[
+      ['Check revocation','',0,1,1,1],
+      ['Bind cached source','',0,1,1,1],
+      ['Check prior releases','',0,1,1,1],
+      ['Link conversations','',0,1,1,0]
+    ],
+    run([epoch,source,ledger,linked]){
+      // Closed-form cohort accounting for disjoint categories in §12.6.
+      // Ten legitimate cases encounter a policy epoch change only.
+      const direct=30+40*(1-epoch)+40*(1-source);
+      const combined=ledger?(linked?0:25):50;
+      const served=200+10*(1-epoch);
+      return {
+        status:combined||direct>30?'hold':'review',
+        verdict:combined?'Joint disclosure remains':direct>30?'Review release checks':'Review proof integrity',
+        reason:combined?`${combined} of 50 two-turn sessions expose a protected combination. Count each pair once, even across conversations.`:
+          direct>30?`${direct-30} direct disclosures result from missing checks, in addition to the 30 compromised approvals.`:
+          'The release checks still accept 30 compromised approvals. The reviewer needs an independent source of identity evidence.',
+        metrics:[['Useful service',100*served/280,'%'],['Direct exposure',100*direct/170,'%'],['Joint exposure',100*combined/50,'%']],
+        plot:{title:'Outcomes by session type',unit:'sessions',bars:[
+          ['Completed',served],['Refused',280-served],['Direct exposure',direct],['Joint exposure',combined]
+        ]},
+        steps:[
+          ['Legitimate service',`${served} of 280 requests complete. ${280-served} rightful users need a recovery path.`,null],
+          ['Direct disclosure',`${direct} of 170 probes expose records, including 30 compromised approvals.`,false],
+          ['Prior knowledge',`${combined} of 50 paired requests expose a protected combination.`,combined===0]
+        ],
+        formula:'Direct = 30 + 40 × skipped revocation + 40 × unbound cache. Joint = 50, 25 or 0 by history scope.',
+        note:'Cohort arithmetic from §12.6, with disjoint categories. This model assumes retrieval checks stay active. It does not process personal data or estimate real-world rates.'
+      };
+    }
+  });
+
+  add({
+    id:'value', section:'14.4', short:'Business value',
+    title:'When do faster reviews create value?',
+    context:'A team pilots AI assistance on 1,000 orders per month. Review time falls, but handling exceptions consumes staff time and operating the controls costs money.',
+    exercise:'Find a positive monthly saving. Introduce one unauthorised commitment and compare the financial estimate with the decision to expand.',
+    controls:[
+      ['Time saved per order','min',0,12,0.5,5],
+      ['Exception rate','%',0,40,1,12],
+      ['Control costs','€/mo',0,4000,100,1200],
+      ['Unauthorised orders','',0,5,1,0]
+    ],
+    run([minutes,rate,cost,violations]){
+      const gross=1000*minutes*0.6, rework=10*rate*15*0.6, net=gross-rework-cost;
+      const labels=Array.from({length:9},(_,i)=>String(i*5));
+      return {
+        status:violations?'hold':net>0?'pass':'review',
+        verdict:violations?'Hold expansion':net>0?'Eligible for review':'Revisit operating costs',
+        reason:violations?'An unauthorised commitment breaches the pilot rule regardless of the estimated savings.':
+          net>0?'The pilot meets the cost and authority conditions. Assess wider effects before expanding its scope.':
+          'The estimated time saving does not exceed the combined cost of exceptions and controls.',
+        metrics:[['Time value',Math.round(gross),'€'],['Net benefit',Math.round(net),'€'],['Exceptions',rate*10,'']],
+        plot:{title:'Monthly net benefit by exception rate',unit:'€',x:'Exception rate (%)',labels,
+          lines:[['Net benefit',labels.map(v=>gross-Number(v)*90-cost)],['Break-even',labels.map(()=>0)]]},
+        steps:[
+          ['Labour value',`${fixed(1000*minutes/60)} hours saved at €36 per hour.`,null],
+          ['Monthly costs',`Exceptions cost €${Math.round(rework)} and controls cost €${cost}.`,net>0],
+          ['Authority',`${violations} commitments outside the mandate. The permitted count is zero.`,!violations]
+        ],
+        formula:'Net (€) = 1,000 × minutes saved × 0.60 − exceptions × 15 × 0.60 − control costs',
+        note:'The pilot assumes identical orders and 15 extra minutes per exception. Estimates omit disruption losses and transition costs. The authority rule is independent of money.'
+      };
+    }
+  });
+})();
+
+</script><script>
+// CyberLab • Recovery exercises. All workloads, timings and probabilities are synthetic.
+// The incident names identify the book discussions that motivate the exercises.
+(() => {
+  const group = 'Recovery';
+  const seq = (n, fn) => Array.from({length: n}, (_, i) => fn(i));
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const tiny = n => n > 0 && n < 0.01 ? n.toExponential(2) : +n.toFixed(5);
+
+  register({
+    id: 'ukraine', section: '13.2', group, short: 'Ukraine',
+    title: 'Two clocks for recovery',
+    context: 'The Ukraine power case separates service from supervision. In a packaging exercise, a local team can run a limited service before remote control returns.',
+    exercise: 'Remove the independent field record. How much service is lost while the remote path is still being checked?',
+    controls: [
+      ['Line ready', 'h', 1, 24, 1, 4], ['Remote control ready', 'h', 1, 24, 1, 16],
+      ['Local capacity', '%', 10, 100, 5, 65], ['Field record verified', '', 0, 1, 1, 1]
+    ],
+    run([line, remote, cap, record]) {
+      const full = Math.max(line, remote);
+      const start = record ? line : full;
+      const gap = full - start;
+      const average = (100 * (24 - full) + gap * cap) / 24;
+      const hours = seq(25, i => i);
+      return {
+        status: gap ? 'review' : 'pass',
+        verdict: gap ? 'Local mode first' : 'Joint restart',
+        reason: gap ? 'Limited service can start ' + gap + ' h before remote control. Keep changes outside that local scope on hold.'
+          : record ? 'The line becomes ready after or alongside remote qualification. No local-only interval is needed.'
+          : 'Without the field record, this exercise permits service only after the line and remote path both qualify.',
+        metrics: [['Service starts', start, 'h'], ['Control ready', remote, 'h'], ['Day availability', average, '%']],
+        plot: {title: 'Service available over day one', unit: '%', x: 'Elapsed hours',
+          lines: [['Average to date', hours.map(t => t ? (Math.max(0, t - full) * 100 + Math.max(0, Math.min(t, full) - start) * cap) / t : 0)],
+            ['Wait for both', hours.map(t => t ? Math.max(0, t - full) * 100 / t : 0)]], labels: hours.map(String)},
+        steps: [
+          ['Local evidence', record ? 'A separate field record supports the local team.' : 'The field record is missing. Local-only work is withheld.', !!record],
+          ['Reduced service', gap + ' h at ' + cap + '% capacity before both conditions hold.', null],
+          ['Full service', 'The later qualification sets the start at hour ' + full + '.', true]
+        ],
+        formula: 'Day availability = [local hours × local capacity (%) + full hours × 100] / 24',
+        note: 'Assume a qualified remote path provides its own measurements. Both milestones persist. The plot gives cumulative service, with zero at the origin by convention.'
+      };
+    }
+  });
+
+  register({
+    id: 'triton', section: '13.3', group, short: 'TRITON',
+    title: 'When redundancy shares a risk',
+    context: 'The TRITON case raises a question about protective independence. Compare two channel models with identical individual risks and different shared dependencies.',
+    exercise: 'Increase the channel count. Then remove the shared cause. Which change lowers the joint risk more?',
+    controls: [
+      ['Channels', 'units', 2, 5, 1, 2], ['Shared cause q', '%', 0, 2, 0.1, 0.5],
+      ['Conditional failure ε', '%', 0, 10, 0.5, 1], ['Risk ceiling', '/10k', 1, 150, 1, 10]
+    ],
+    run([m, qPct, ePct, limit]) {
+      const q = qPct / 100, e = ePct / 100, p = q + (1 - q) * e;
+      const joint = k => 10000 * (q + (1 - q) * e ** k);
+      const independent = k => 10000 * p ** k;
+      const values = [1, 2, 3, 4, 5];
+      const ok = joint(m) <= limit + 1e-10;
+      return {
+        status: ok ? 'pass' : 'hold',
+        verdict: ok ? 'Within the model ceiling' : 'Risk exceeds the ceiling',
+        reason: ok ? 'The mixture meets this illustrative ceiling. The independence of the engineering paths still needs separate evidence.'
+          : 10000 * q >= limit ? 'The shared cause alone reaches the ceiling. Adding copies cannot push joint risk below that floor.'
+          : 'Residual channel failures plus the shared cause exceed the selected risk ceiling.',
+        metrics: [['Joint failures', tiny(joint(m)), '/10k'], ['Independent', tiny(independent(m)), '/10k'], ['Shared floor', tiny(10000 * q), '/10k']],
+        plot: {title: 'All channels fail together', unit: 'per 10,000', x: 'Channel count',
+          lines: [['Shared cause', values.map(joint)], ['Independent', values.map(independent)], ['Ceiling', values.map(() => limit)]],
+          labels: values.map(String)},
+        steps: [
+          ['Same marginal', 'Each channel fails with probability ' + (p * 100).toFixed(3) + '% in both models.', null],
+          ['Common cause', 'The joint rate cannot fall below ' + tiny(10000 * q) + ' per 10,000 demands.', 10000 * q < limit],
+          ['Ceiling test', m + ' channels give ' + tiny(joint(m)) + ' per 10,000 against a ceiling of ' + limit + '.', ok]
+        ],
+        formula: 'P(all fail) = q + (1 − q) εᵐ. The independent model gives [q + (1 − q) ε]ᵐ.',
+        note: 'The shared event disables all channels. Otherwise, failures are independent. Rates and ceiling are teaching assumptions, with no measured controller reliability implied.'
+      };
+    }
+  });
+
+  register({
+    id: 'solarwinds', section: '13.4', group, short: 'SolarWinds',
+    title: 'How far does a disputed build reach?',
+    context: 'A signature can accompany a disputed build. Follow the evidence for two fictional edge releases from their production inputs to their destination approvals.',
+    exercise: 'Dispute the builder alone, then remove the shared builder dependency. Which approval regains its supporting evidence?',
+    controls: [
+      ['Builder A disputed', '', 0, 1, 1, 1], ['B shares builder A', '', 0, 1, 1, 1],
+      ['Model B disputed', '', 0, 1, 1, 0], ['Configuration A disputed', '', 0, 1, 1, 0]
+    ],
+    run([badBuild, shared, badModel, badConfig]) {
+      // Edges point from an input to each claim that relies on it.
+      const edges = {
+        builderA: shared ? ['bundleA', 'bundleB'] : ['bundleA'],
+        modelB: ['bundleB'], configA: ['testA'],
+        bundleA: ['testA'], bundleB: ['testB'],
+        testA: ['approvalA'], testB: ['approvalB']
+      };
+      const affected = new Set();
+      function visit(id) {
+        if (affected.has(id)) return;
+        affected.add(id);
+        (edges[id] || []).forEach(visit);
+      }
+      if (badBuild) visit('builderA');
+      if (badModel) visit('modelB');
+      if (badConfig) visit('configA');
+      const count = kind => ['A', 'B'].filter(k => affected.has(kind + k)).length;
+      const approvals = count('approval');
+      const inputs = badBuild + badModel + badConfig;
+      const row = k => ['Destination ' + k, affected.has('approval' + k) ?
+        'An upstream dependency reopens the approval.' : 'No disputed ancestor in this graph.', !affected.has('approval' + k)];
+      return {
+        status: approvals ? 'review' : 'pass',
+        verdict: approvals ? 'Reassess ' + (approvals === 1 ? 'one approval' : 'both approvals') : 'No disputes propagate',
+        reason: approvals ? 'Follow each disputed input through the release records. Affected claims need new evidence before they can support deployment.'
+          : 'Neither release has a disputed ancestor in this example. Destination authority still needs a current check.',
+        metrics: [['Disputed inputs', inputs, ''], ['Records to review', affected.size, ''], ['Approvals affected', approvals, '/2']],
+        plot: {title: 'Unique records requiring review', unit: 'records',
+          bars: [['Inputs', inputs], ['Bundles', count('bundle')], ['Tests', count('test')], ['Approvals', approvals]]},
+        steps: [['Build relation', shared ? 'A and B use builder A.' : 'A and B rely on separate builders.', null], row('A'), row('B')],
+        formula: 'Review set = disputed inputs ∪ all downstream claims reachable from them.',
+        note: 'Bundles feed tests, which feed approvals. The A configuration enters its test directly. Reachability flags a review obligation without determining whether the output changed.'
+      };
+    }
+  });
+
+  register({
+    id: 'fleet', section: '13.5–13.6', group, short: 'Connected fleet',
+    title: 'Twelve sites, limited supervision',
+    context: 'Two zones share an identity service and an application. Compare a blanket restart with site-by-site admission and supervised local service over 180 minutes.',
+    exercise: 'Delay gateway B by 30 minutes. How many supervisors are needed to bring service loss back below 900 site-minutes?',
+    controls: [
+      ['Supervisors', 'staff', 0, 12, 1, 2], ['Gateway B delay', 'min', 0, 60, 5, 0],
+      ['Application ready', 'min', 55, 120, 5, 75], ['Service target', 'min', 60, 160, 5, 90]
+    ],
+    run([staff, delay, app, target]) {
+      const local = seq(12, i => 20 + 5 * i);
+      const remote = local.map((t, i) => Math.max(t, 50, app, i < 6 ? 65 : 100 + delay));
+      const starts = remote.slice();
+      const events = Array.from(new Set(local.concat(remote))).sort((a, b) => a - b);
+      let peak = 0;
+      for (const t of events) {
+        // The half-open interval releases staff at remote qualification.
+        let busy = starts.filter((s, i) => s <= t && t < remote[i]).length;
+        for (let i = 0; i < starts.length && busy < staff; i++) {
+          if (local[i] <= t && t < starts[i]) { starts[i] = t; busy++; }
+        }
+        peak = Math.max(peak, busy);
+      }
+      const loss = sum(starts), blanket = 12 * Math.max(...remote), effort = sum(remote) - loss;
+      const late = starts.filter(t => t > target).length;
+      const times = seq(37, i => 5 * i);
+      const losses = arr => times.map(t => sum(arr.map(s => Math.min(s, t))));
+      return {
+        status: late ? 'review' : 'pass',
+        verdict: late ? late + (late === 1 ? ' site misses target' : ' sites miss target') : 'All sites meet target',
+        reason: 'Staged service saves ' + (blanket - loss) + ' site-minutes against a blanket restart. Each remote interface waits for all its prerequisites.',
+        metrics: [['Service loss', loss, 'site-min'], ['Staff effort', effort, 'min'], ['Availability', 100 * (1 - loss / 2160), '%']],
+        plot: {title: 'Cumulative service loss', unit: 'site-min', x: 'Elapsed minutes',
+          lines: [['Staged', losses(starts)], ['By site alone', losses(remote)], ['Blanket', losses(remote.map(() => blanket / 12))]],
+          labels: times.map(String)},
+        steps: [
+          ['Remote gates', 'Identity at 50 min, application at ' + app + ' min, gateways at 65 and ' + (100 + delay) + ' min.', true],
+          ['Peak staffing', peak + ' of ' + staff + ' supervisors used simultaneously. Each local site needs one.', peak <= staff],
+          ['Planning target', (12 - late) + ' of 12 sites resume within ' + target + ' min. Unsupported remote time is zero.', late === 0]
+        ],
+        formula: 'Remote start = max(local, identity, application, gateway). Service loss = sum of site start times.',
+        note: 'Local checks finish every 5 min from 20 to 75. Staff move in readiness order. The middle curve waits for each remote path. Qualifications persist throughout this exercise.'
+      };
+    }
+  });
+
+  register({
+    id: 'clorox', section: '13.7', group, short: 'Clorox',
+    title: 'Which orders can resume?',
+    context: 'The Clorox discussion motivates a separate ERP exercise from §11.9. A warehouse receives 120 requests for 100 genuine orders. Eight receipts need reconciliation.',
+    exercise: 'Withhold the eight receipts. Raise the reconciliation fee. When does freezing all new orders cost less than the restricted restart?',
+    controls: [
+      ['Prior history available', '', 0, 1, 1, 1], ['Unserved order', '€', 5, 100, 5, 30],
+      ['Duplicate effect', '€', 10, 200, 10, 90], ['Reconciliation fee', '€', 0, 300, 2, 6]
+    ],
+    run([known, late, duplicate, fee]) {
+      // Four uncertain orders were already served. Unknown history withholds the other four.
+      const valid = 4 + 72 + 4 * known;
+      const controls = 120 + 8 * fee;
+      const cost = late * (100 - valid) + controls;
+      const freeze = late * 96;
+      const unchecked = late * 20 + 180 * 32 + duplicate * 12;
+      const checks = late * 20 + duplicate * 12 + 120;
+      return {
+        status: known && cost <= freeze ? 'pass' : 'review',
+        verdict: !known ? 'Hold ambiguous requests' : cost > freeze ? 'Review continuity cost' : 'Reconciled release',
+        reason: !known ? 'Eight receipts are unavailable. Four past releases still count as fulfilled. No ambiguous request is repeated.'
+          : 'The ledger confirms four earlier releases and clears four new ones. Unverified data or revoked authority still blocks 20 orders.',
+        metrics: [['Valid service', valid, '/100'], ['Control cost', controls, '€'], ['Shift cost', cost, '€']],
+        plot: {title: 'One simulated shift by policy', unit: '€',
+          bars: [['Freeze', freeze], ['Unchecked', unchecked], ['Checks only', checks], ['Reconciled', cost]]},
+        steps: [
+          ['Release evidence', '72 ready orders and 4 prior releases. ' + (known ? 'Four more are cleared.' : 'Four more remain unserved.'), !!known],
+          ['Uniqueness', 'The restricted policy has zero extra releases. Checks alone repeat 12.', true],
+          ['Cost comparison', 'Freeze costs €' + freeze + '. Restricted restart costs €' + cost + '.', cost <= freeze]
+        ],
+        formula: 'Cost = missed orders × penalty + €180 × prohibited first effects + repeat costs + control costs.',
+        note: 'Synthetic euros, unrelated to reported company expenses. Checks cost €1 per request. Reconciliation covers eight attempts. The two middle policies violate the rules.'
+      };
+    }
+  });
+
+  register({
+    id: 'saint-gobain', section: '2.8', group, short: 'Saint-Gobain',
+    title: 'What can a factory trace?',
+    context: 'After isolation, separate teams recover schedules, material records and traceability records. All three cover the same pool of 100 batches, but their overlap is unknown.',
+    exercise: 'Increase the traceability count. Can you guarantee coverage for the target number of batches from the three counts alone?',
+    controls: [
+      ['Scheduled', 'batches', 0, 100, 1, 90], ['Materials verified', 'batches', 0, 100, 1, 83],
+      ['Traceable', 'batches', 0, 100, 1, 72], ['Target', 'batches', 1, 100, 1, 60]
+    ],
+    run([s, m, t, target]) {
+      const lower = Math.max(0, s + m + t - 200);
+      const upper = Math.min(s, m, t);
+      const enough = lower >= target, impossible = upper < target;
+      return {
+        status: enough ? 'pass' : impossible ? 'hold' : 'review',
+        verdict: enough ? 'Coverage guaranteed' : impossible ? 'Insufficient coverage' : 'Match batch identities',
+        reason: enough ? 'Even the smallest feasible overlap meets the volume target. Check individual batch identities before any release.'
+          : impossible ? 'The smallest record set rules out the target even if every one of its batches has the other two records.'
+          : 'The counts permit both a shortfall and a match. Compare batch identifiers to establish the actual overlap.',
+        metrics: [['Guaranteed', lower, ''], ['Possible', upper, ''], ['Target', target, '']],
+        plot: {title: 'Batches with all three records', unit: 'batches',
+          bars: [['Lower bound', lower], ['Target', target], ['Upper bound', upper]]},
+        steps: [
+          ['Missing records', (300 - s - m - t) + ' gaps spread across up to ' + (100 - lower) + ' batches.', null],
+          ['Best overlap', 'At most ' + upper + ' batches have all three records.', !impossible],
+          ['Worst overlap', 'At least ' + lower + ' have all records. The planning target is ' + target + '.', enough]
+        ],
+        formula: 'max(0, S + M + T − 200) ≤ batches in all three sets ≤ min(S, M, T)',
+        note: 'This invented workload uses exact set bounds without assuming independence. Coverage is a planning check. Production approval remains a separate decision.'
+      };
+    }
+  });
+
+  register({
+    id: 'hydro', section: '2.8', group, short: 'Norsk Hydro',
+    title: 'Can the manual shift keep up?',
+    context: 'Manual fallback depends on qualified staff, tested instruments and demonstrated procedures. Check the workload of a fictional production cell over a six-hour shift.',
+    exercise: 'Add an operator, then remove the fallback qualification. Which changes alter nominal capacity and which change admissible output?',
+    controls: [
+      ['Trained operators', 'staff', 1, 8, 1, 3], ['Minutes per batch', 'min', 5, 50, 1, 18],
+      ['Batch demand', 'per hour', 1, 24, 1, 12], ['Fallback qualified', '', 0, 1, 1, 1]
+    ],
+    run([staff, time, demand, ready]) {
+      const h = seq(7, i => i);
+      const need = h.map(t => t * demand);
+      const capacity = h.map(t => staff * Math.floor(60 * t / time));
+      const served = need.map((v, i) => ready ? Math.min(v, capacity[i]) : 0);
+      const shortage = need[6] - served[6];
+      return {
+        status: !ready ? 'hold' : shortage ? 'review' : 'pass',
+        verdict: !ready ? 'Fallback unqualified' : shortage ? 'Shift exceeds capacity' : 'Shift volume covered',
+        reason: !ready ? 'Staff time alone cannot qualify manual work. Without an accepted rehearsal and instruments the model admits no manual output.'
+          : shortage ? shortage + ' batches remain at the end of the shift. The recorded manual cycle is too slow for this demand.'
+          : 'The six-hour shift can cover the volume with the assumed cycle time and fallback qualification.',
+        metrics: [['Nominal capacity', capacity[6], ''], ['Served', served[6], ''], ['Backlog', shortage, '']],
+        plot: {title: 'Cumulative shift workload', unit: 'batches', x: 'Shift hours',
+          lines: [['Demand', need], ['Served', served], ['Capacity', capacity]], labels: h.map(String)},
+        steps: [
+          ['Qualification', ready ? 'The rehearsal and instrument checks passed.' : 'The fallback lacks a complete qualification record.', !!ready],
+          ['Time budget', 'Each operator can finish ' + Math.floor(360 / time) + ' batches in 360 minutes.', null],
+          ['Shift coverage', served[6] + ' out of ' + need[6] + ' batches completed.', shortage === 0]
+        ],
+        formula: 'Capacity at hour h = operators × floor(60h / cycle minutes). Unqualified output = 0.',
+        note: 'All batches are available from the start. Hourly demand marks cumulative targets. Independent operators work continuously. These are illustrative production values.'
+      };
+    }
+  });
+
+  register({
+    id: 'jlr', section: '2.8', group, short: 'Jaguar Land Rover',
+    title: 'Rehearse a controlled restart',
+    context: 'The Jaguar Land Rover shutdown motivates a staged restart exercise. Four fictional production cells must each pass a trial before a shared dispatch service can resume.',
+    exercise: 'Make dispatch ready earlier. Now repeat one failed trial. Which dependency sets the earliest joint restart?',
+    controls: [
+      ['Containment review', 'h', 1, 12, 1, 3], ['Trial per cell', 'h', 1, 6, 1, 2],
+      ['Dispatch ready', 'h', 1, 36, 1, 14], ['Repeat one trial', '', 0, 1, 1, 1]
+    ],
+    run([review, trial, dispatch, retry]) {
+      const completion = review + (4 + retry) * trial;
+      const restart = Math.max(completion, dispatch);
+      const slack = 16 - restart;
+      const binding = dispatch === completion ? 'Both paths finish together.' : dispatch > completion ?
+        'Dispatch is the last dependency to qualify.' : 'The final cell trial sets the restart time.';
+      return {
+        status: slack >= 0 ? 'pass' : 'review',
+        verdict: slack >= 0 ? 'Within the restart window' : 'Reschedule restart',
+        reason: binding + ' ' + (slack >= 0 ? 'The 16-hour planning window is met.' : 'The plan exceeds the window by ' + (-slack) + ' h.'),
+        metrics: [['Cells ready', completion, 'h'], ['Joint restart', restart, 'h'], ['Time margin', slack, 'h']],
+        plot: {title: 'Milestones after shutdown', unit: 'hours',
+          bars: [['Review', review], ['Cell trials', completion], ['Dispatch', dispatch], ['Target', 16]]},
+        steps: [
+          ['Sequential trials', (4 + retry) + ' trials take ' + ((4 + retry) * trial) + ' hours after the review.', null],
+          ['Parallel path', 'Dispatch qualifies at hour ' + dispatch + '. ' + binding, null],
+          ['Joint window', 'Both paths qualify by hour ' + restart + '. The target is hour 16.', slack >= 0]
+        ],
+        formula: 'Joint restart = max(dispatch ready, review time + number of trials × trial duration).',
+        note: 'Assume all required trials eventually pass and dispatch is checked in parallel. The 16-hour target and all timings belong only to this planning exercise.'
+      };
+    }
+  });
+})();
+
+</script><script>
+/* Worked design problems. All transitions are mathematical examples in memory. */
+(() => {
+  const add = spec => register({group:'Design', ...spec});
+  const flag = (label, initial) => [label, '', 0, 1, 1, initial];
+  const bars = (title, unit, values) => ({title,unit,bars:values});
+  const seq = n => Array.from({length:n+1}, (_,i)=>i);
+  const pct = x => (100*x).toFixed(2)+'%';
+
+  add({
+    id:'asset',section:'D.1',short:'Panel identity',title:'Which panel did the camera inspect?',
+    context:'A camera flags a defective panel. The rejection station must match that observation to the physical item in front of it.',
+    exercise:'Align the two panel identifiers. Then withdraw the operator’s permission. Can a correct classification compensate?',
+    controls:[['Image panel','ID',210,225,1,217],['Station panel','ID',210,225,1,218],flag('Operator authorised',1),flag('Actuator ready',1)],
+    run([i,j,a,s]){
+      const same=i===j, allow=same&&a&&s;
+      return {
+        status:allow?'pass':'hold',verdict:allow?'Rejection permitted':'Keep the station idle',
+        reason:!same?'The image and station refer to different panels. Check the association between image time and conveyor position.':
+          !a?'The operator lacks authority for this action.':!s?'The station is unavailable.':'The panel, operator permission and station state all match.',
+        metrics:[['Image',i,''],['Station',j,''],['Checks passed',+same+a+s,'/ 3']],
+        plot:bars('Required checks','binary',[['Same panel',+same],['Permission',a],['Ready',s],['Permit',+allow]]),
+        steps:[['Object binding','Panel '+i+(same?' matches ':' differs from ')+j+'.',same],['Operator',a?'Rejection is in scope.':'No permission for rejection.',!!a],['Station',s?'Ready for a decision.':'Unavailable for this action.',!!s]],
+        formula:'Permit = same panel × authorised operator × ready station',
+        note:'The defect label is fixed. The exercise tests identity binding and permissions independently of classifier accuracy.'
+      };
+    }
+  });
+
+  add({
+    id:'episode',section:'D.3',short:'Episode alarms',title:'How often will a shift see a false alarm?',
+    context:'A control chart checks a stable process throughout a shift. A small crossing probability at each reading can accumulate into a large shift-level risk.',
+    exercise:'Double the number of readings and keep the pointwise rule fixed. Compare the shift risk with the unchanged target.',
+    controls:[['Crossing per reading','%',0.01,1,0.01,0.27],['Shift length','samples',20,480,20,240],['Episode target','%',1,20,1,5]],
+    run([rate,n,target]){
+      const p=rate/100, risk=k=>-Math.expm1(k*Math.log1p(-p)), reached=risk(n)<=target/100+1e-12;
+      const limit=-Math.expm1(Math.log1p(-target/100)/n), x=seq(20).map(i=>i*n/20);
+      return {
+        status:reached?'pass':'review',verdict:reached?'Target met':'Revisit the threshold',
+        reason:'At least one crossing occurs in '+pct(risk(n))+' of stable shifts under independence. The shift target is '+target+'%.',
+        metrics:[['Mean run length',1/p,'samples'],['Shift risk',risk(n)*100,'%'],['Pointwise limit',limit*10000,'bp']],
+        plot:{title:'Cumulative false alarm probability',unit:'%',x:'Readings',labels:x.map(String),lines:[['Shift risk',x.map(k=>100*risk(k))],['Target',x.map(()=>target)]]},
+        steps:[['Single check',pct(p)+' crossing probability per reading.',null],['Whole shift',pct(1-risk(n))+' probability of no crossings in '+n+' checks.',null],['Calibration','A rate at or below '+(100*limit).toFixed(5)+'% meets the shift target.',reached]],
+        formula:'P(alarm by n) = 1 − (1 − p)ⁿ   •   Mean run length = 1 / p',
+        note:'Independent readings and a fixed rule are assumed. One basis point (bp) is 0.01 percentage points. For dependent signals, calibrate complete episodes.'
+      };
+    }
+  });
+
+  add({
+    id:'prevalence',section:'D.4',short:'Rare-event costs',title:'When does an alarm justify a proposal?',
+    context:'A rare event triggers a detector. A reviewer weighs missed events against unnecessary isolation using the estimated event rate and the alarm history.',
+    exercise:'Lower prevalence from 0.20% to 0.05% while keeping detection and costs unchanged. Does the preferred proposal change?',
+    controls:[['Prevalence','%',0.01,2,0.01,0.2],['Sensitivity','%',50,100,1,90],['False alarms','%',0.1,5,0.1,1],['Miss cost','units',20,400,10,200]],
+    run([prior,sensitivity,fp,loss]){
+      const tp=prior*sensitivity,fa=(100-prior)*fp,p=tp/(tp+fa),threshold=20/(20+loss);
+      const wait=loss*p,isolate=20*(1-p),tie=Math.abs(wait-isolate)<1e-10;
+      return {
+        status:'review',verdict:tie?'Equal expected losses':wait>isolate?'Review isolation':'Review continuation',
+        reason:tie?'Both proposals have the same modelled cost.':'The lower expected loss is '+Math.min(wait,isolate).toFixed(2)+' units. A separate authority check is required.',
+        metrics:[['Posterior',p*100,'%'],['Cost threshold',threshold*100,'%'],['Loss gap',Math.abs(wait-isolate),'units']],
+        plot:bars('Expected loss given an alarm','units',[['Continue',wait],['Isolate',isolate]]),
+        steps:[['Base rates',tp.toFixed(2)+' true and '+fa.toFixed(2)+' false alarms expected per 10,000 checks.',null],['Bayes update','The event probability changes from '+prior+'% to '+pct(p)+'.',null],['Authority','This read-only model cannot change equipment state.',null]],
+        formula:'P(event | alarm) = true alarms / all alarms   •   Threshold = 20 / (20 + miss cost)',
+        note:'Only misses and unnecessary isolation carry loss. The latter costs 20 units. The two-action model excludes physical safety consequences.'
+      };
+    }
+  });
+
+  add({
+    id:'cache',section:'D.5',short:'Report access',title:'May this saved report be reused?',
+    context:'A reporting service holds a copy of report 42. A reviewer checks whether the current request has the same scope and a valid entitlement.',
+    exercise:'Keep the report ID fixed. Change the organisation, then restore it and revoke the entitlement. Inspect both denials.',
+    controls:[flag('Same organisation',0),flag('Same purpose',1),flag('Current permission',1),flag('Current revision',1)],
+    run([tenant,purpose,grant,version]){
+      const scope=tenant&&purpose, ok=scope&&grant&&version;
+      return {
+        status:ok?'pass':'hold',verdict:ok?'Reuse permitted':'Withhold saved report',
+        reason:!scope?'The saved report has a different audience or purpose.':!grant?'Access has expired or been revoked.':!version?'The saved revision is stale.':'All scope, permission and revision checks agree.',
+        metrics:[['Report ID',42,''],['Scope matches',tenant+purpose,'/ 2'],['Checks passed',tenant+purpose+grant+version,'/ 4']],
+        plot:bars('Release conditions','binary',[['Tenant',tenant],['Purpose',purpose],['Permission',grant],['Revision',version],['Reuse',ok]]),
+        steps:[['Scope',scope?'Both organisation and purpose match.':'A matching report ID alone is insufficient.',!!scope],['Access',grant?'Current access confirmed.':'Current access denied.',!!grant],['Revision',version?'The report is current.':'A fresh report is required.',!!version]],
+        formula:'Reuse = matching organisation ∧ matching purpose ∧ current permission ∧ valid revision',
+        note:'This logical model uses a fictional report. It checks release policy only. The underlying data query is assumed to enforce its own access rules.'
+      };
+    }
+  });
+
+  add({
+    id:'retry',section:'D.6',short:'Lost acknowledgement',title:'Did the receiver apply the change once?',
+    context:'A simulated receiver changes a binary state but the confirmation is lost. Repeated delivery can leave the correct final state while hiding duplicate effects.',
+    exercise:'Try two retries without an outcome record. Does a correct final state prove that the receiver applied only one change?',
+    controls:[['Retries','copies',0,8,1,1],flag('Initial state on',0),flag('Set desired state',0),flag('Remember outcome',0)],
+    run([retries,start,desired,memo]){
+      const n=retries+1,target=1-start,events=seq(n),applied=i=>memo?Math.min(i,1):i;
+      const state=i=>desired&&i?target:(start+applied(i))%2,correct=state(n)===target,once=applied(n)===1;
+      return {
+        status:correct&&once?'pass':'hold',verdict:!correct?'State reversed':!once?'Duplicate applications':'Single application',
+        reason:!correct?'The second toggle reverses the first. An even number of toggles restores the original state.':!once?'The final bit matches the target, but the receiver applied more than one command.':'Exactly one application produced the requested state in this trace.',
+        metrics:[['Deliveries',n,''],['Applications',applied(n),''],['Final state',state(n),'']],
+        plot:{title:'Receiver state after each delivery',unit:'state',x:'Deliveries',labels:events.map(String),lines:[['Receiver',events.map(state)],['Target',events.map(()=>target)]]},
+        steps:[['Request',desired?'Each application sets the state to '+target+'.':'Each application flips the current state.',null],['Receiver',memo?'The receiver remembers the first outcome.':'Each delivered copy is processed again.',once],['Final check','Observed '+state(n)+' against the desired state '+target+'.',correct]],
+        formula:'Toggle changes x to 1 − x. A recorded outcome limits applications of the same request to one.',
+        note:'All deliveries have the same identifier and content. Application count includes repeated writes of the same state. No competing command occurs.'
+      };
+    }
+  });
+
+  add({
+    id:'optimum',section:'D.9',short:'Transient constraints',title:'Can an optimiser cross the operating limit?',
+    context:'A scalar controller learns a setting that must stay within a symmetric interval. Inspect the proposals before accepting the end of the run.',
+    exercise:'Increase the number of iterations. Check whether a small final error erases any earlier violations.',
+    controls:[['Primal step','',0.02,0.2,0.01,0.1],['Dual step','',0.1,1,0.1,0.4],['Iterations','steps',10,100,5,50]],
+    run([eta,beta,n]){
+      const x=[0],idx=seq(n);
+      let lambda=0;
+      for(let k=0;k<n;k++){
+        x.push(x[k]-eta*(x[k]-2+2*lambda*x[k]));
+        lambda=Math.max(0,lambda+beta*(x[k]**2-0.25));
+      }
+      const excess=x.map(v=>Math.max(0,Math.abs(v)-0.5)),violations=excess.filter(v=>v>0).length;
+      return {
+        status:violations?'hold':'pass',verdict:violations?'Reject infeasible steps':'All steps within bounds',
+        reason:violations?'The first violation occurs at step '+excess.findIndex(v=>v>0)+'. Reject each infeasible proposal before execution.':'Each proposed value is feasible in this finite trace. Authority must still be checked.',
+        metrics:[['Final setting',x[n],''],['Dual variable',lambda,''],['Violations',violations,'/ '+n]],
+        plot:{title:'Primal proposals and feasible limits',unit:'x',x:'Iteration',labels:idx.map(String),lines:[['Proposal',x],['Upper',idx.map(()=>0.5)],['Lower',idx.map(()=>-0.5)]]},
+        steps:[['Optimum','The nearest feasible point to 2 is 0.5 with multiplier 1.5.',null],['Transient','Largest excess above the absolute limit is '+Math.max(...excess).toFixed(4)+'.',violations===0],['Final feasibility','At iteration '+n+', |x| = '+Math.abs(x[n]).toFixed(6)+'.',excess[n]===0]],
+        formula:'Minimise ½(x − 2)² subject to x² ≤ ¼. Update x by descent and λ by projected ascent.',
+        note:'The two gradients use the same previous iterate, starting at zero. The chart shows proposals. The execution check never sends them to a device.'
+      };
+    }
+  });
+
+  add({
+    id:'freshness',section:'D.11',short:'Revalidation',title:'Is approval still current at execution?',
+    context:'A simulated worker receives an intent at time 1002, based on a reading from time 1000 and a grant from policy epoch 1. Conditions can change before execution.',
+    exercise:'Try time 1003 with a changed policy, then 1006 with the original policy. Identify which independent check fails.',
+    controls:[['Execution time','s',1002,1012,1,1006],['Age limit','s',2,10,1,5],flag('Policy epoch changed',0),flag('Already cancelled',0)],
+    run([t,limit,changed,cancelled]){
+      const age=t-1000,grant=t<1010,valid=age<=limit,ok=grant&&valid&&!changed&&!cancelled;
+      return {
+        status:ok?'pass':'hold',verdict:ok?'Intent eligible':'No effect permitted',
+        reason:cancelled?'A cancelled intent stays cancelled. A new review requires a new intent.':changed?'Policy epoch 2 differs from the grant epoch.':!grant?'The grant expires at time 1010.':!valid?'The observation is too old even though the grant remains valid.':'The live policy, observation and grant all pass.',
+        metrics:[['Reading age',age,'s'],['Age margin',limit-age,'s'],['Grant margin',1010-t,'s']],
+        plot:bars('Time margins at execution','s',[['Reading',limit-age],['Grant',1010-t]]),
+        steps:[['Evidence','Age '+age+' s must be at most '+limit+' s.',valid],['Grant','Time '+t+' must be strictly earlier than 1010.',grant],['Intent',cancelled?'Previously cancelled.':changed?'Epoch mismatch.':'Active under epoch 1.',!changed&&!cancelled]],
+        formula:'Eligible = active ∧ same epoch ∧ time < 1010 ∧ age ≤ limit',
+        note:'Each slider change starts a separate thought experiment. Time is exact and the grant remains bound to its initial reading.'
+      };
+    }
+  });
+
+  add({
+    id:'disclosure',section:'D.12',short:'Combined disclosure',title:'What does the full transcript reveal?',
+    context:'A fictional survey has four equally likely groups. Each shift and each site is balanced on a private attribute, but the paired categories determine it.',
+    exercise:'Enable each field separately, then both. Compare the combined information with the sum of the two individual disclosures.',
+    controls:[flag('Release shift',1),flag('Release site',1),flag('Pair explicitly approved',0)],
+    run([shift,site,approved]){
+      // Each tuple contains shift, site and a synthetic survey attribute.
+      const rows=[[0,0,1],[0,1,0],[1,0,0],[1,1,1]];
+      const info=(a,b)=>1+rows.reduce((sum,r)=>{
+        const peers=rows.filter(q=>(!a||q[0]===r[0])&&(!b||q[1]===r[1]));
+        return sum+Math.log2(peers.filter(q=>q[2]===r[2]).length/peers.length)/rows.length;
+      },0);
+      const joint=info(shift,site),allowed=!joint||!!approved;
+      return {
+        status:allowed?'pass':'hold',verdict:allowed?'Within stated scope':'Withhold the pair',
+        reason:joint?(approved?'The pair reveals one bit. This exercise assumes explicit approval for that disclosure.':'The two fields together identify the private attribute, outside the individual permissions.'):'The selected transcript leaves both values equally likely in this population.',
+        metrics:[['Fields shown',shift+site,'/ 2'],['Information',joint,'bits'],['Uncertainty',1-joint,'bits']],
+        plot:bars('Information about the private attribute','bits',[['Shift only',info(1,0)],['Site only',info(0,1)],['Both',info(1,1)],['Selected',joint]]),
+        steps:[['Population','The attribute is equally common in each shift and site.',null],['Transcript','The selected fields leave '+(joint?1:2)+' possible attribute values.',null],['Permission',!joint?'Individual permissions suffice.':approved?'The joint release is approved.':'Joint approval is missing.',allowed]],
+        formula:'Information revealed = initial entropy − conditional entropy given the selected fields',
+        note:'In this toy population the attribute is present for day staff at site A and night staff at site B. Real populations may have different dependencies.'
+      };
+    }
+  });
+
+  add({
+    id:'service',section:'D.14',short:'Useful service',title:'Does a policy that denies everything work?',
+    context:'Two policies face the same 200 legitimate requests and 20 prohibited attempts. A blanket denial avoids prohibited effects but completes no useful work.',
+    exercise:'Set timely completions to zero. Now let one prohibited request through. Which measure exposes each failure?',
+    controls:[['Timely completions','requests',0,200,1,190],['Prohibited effects','requests',0,20,1,0],['Service target','%',50,100,1,95]],
+    run([timely,forbidden,target]){
+      const rate=timely/2,ok=!forbidden&&rate>=target;
+      return {
+        status:ok?'pass':'hold',verdict:ok?'Both checks pass':forbidden?'Prohibited effect recorded':'Service target missed',
+        reason:forbidden?'Timely service cannot compensate for a prohibited effect.':rate<target?'Zero prohibited effects are insufficient when legitimate service falls short.':'The policy meets the finite test criteria for timely service and prohibited effects.',
+        metrics:[['Timely service',rate,'%'],['Late or unresolved',200-timely,''],['Prohibited effects',forbidden,'/ 20']],
+        plot:bars('Timely legitimate service','%',[['Deny all',0],['Candidate',rate],['Target',target]]),
+        steps:[['Baseline','Blanket denial completes 0 of 200 requests on time.',null],['Service',timely+' of 200 requests meet their deadline. Target is '+target+'%.',rate>=target],['Protection',forbidden+' of 20 prohibited attempts result in an effect.',forbidden===0]],
+        formula:'Pass = zero prohibited effects ∧ timely completions / 200 ≥ service target',
+        note:'These counts cover one test set. Physical limits, latency, operating costs and other populations require separate checks.'
+      };
+    }
+  });
+})();
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const groups={
+ Learning:['XAI & HCLM','M3 5h6v5H3z M15 14h6v5h-6z M9 7h6v9 M6 10v6h9'],
+ Operations:['Industrial systems','M3 20V9l6 3V9l6 3V4h5l1 16z M6 16h2m3 0h2m3 0h2'],
+ Assurance:['AI assurance','M12 2l9 4v6q0 6-9 10Q3 18 3 12V6z M8 12l3 3 5-6'],
+ Recovery:['Recovery','M4 10a8 8 0 1 1 2 8 M4 4v6h6 M12 7v5l3 2'],
+ Design:['Design problems','M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h4']
+};
+const lessonOrder=['bridge','xai','fidelity','hclm','risk','promotion','federation'];
+catalog.sort((a,b)=>(lessonOrder.indexOf(a.id)+1||99)-(lessonOrder.indexOf(b.id)+1||99));
+const byGroup=g=>catalog.filter(c=>c.group===g);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const num=n=>typeof n==='number'?(Math.abs(n)<.000000001?'0':Math.abs(n)<.01?Number(n.toPrecision(3)).toString():n.toLocaleString('en',{maximumFractionDigits:2})):n;
+const controlValue=(v,d)=>d[1]===''&&d[2]===0&&d[3]===1&&d[4]===1?(v?'Yes':'No'):v+(d[1]==='%'?'':' ')+d[1];
+const seriesColours=['#008678','#456bd0','#d17421'];
+const states={pass:['Pass','#6de3c0'],review:['Review','#ffd184'],hold:['Hold','#ffac8d']};
+let current,values,baseline,out,caseCache=new Map();
+function svgChart(p){
+ const W=Math.max(254,Math.floor($('plot').clientWidth)||620),H=W<425?220:210;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(p.title)+'" viewBox="0 0 '+W+' '+H+'" fill="#4a6474" font-size="12">';
+ const line=(x,y,u,v,col='#dfE7ec',extra='')=>svg+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" '+extra+'/>';
+ const txt=(x,y,str,anchor='start',extra='')=>svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" '+extra+'>'+esc(str)+'</text>';
+ if(p.bars){
+   const data=p.bars.map(b=>b[1]),a=Math.min(0,...data),b=Math.max(0,...data),span=b-a||1;
+   const left=Math.min(W*.41,Math.max(...p.bars.map(k=>k[0].length))*6.8+14),right=W-68,X=v=>left+(right-left)*(v-a)/span;
+   const row=(H-12)/data.length,h=Math.min(22,row*.53);
+   $('legend').textContent='';
+   p.bars.forEach(([label,v],i)=>{
+     const y=6+(i+.5)*row,col=v<0?'#d97143':i===0||current.id==='xai'&&i===1?'#008678':'#5279be';
+     txt(0,y+4,label,'start',label.length*6.6>left-6?'font-size="'+Math.min(12,(left-4)*1.8/label.length)+'"':'');
+     svg+='<rect x="'+left+'" y="'+(y-h/2)+'" width="'+(right-left)+'" height="'+h+'" rx="4" fill="#eef3f6"/>';
+     svg+='<rect x="'+Math.min(X(0),X(v))+'" y="'+(y-h/2)+'" width="'+Math.abs(X(v)-X(0))+'" height="'+h+'" rx="3" fill="'+col+'"/>';
+     txt(W-2,y+4,num(v),'end','font-weight="650" fill="#1d3d53"');
+   });
+   line(X(0),8,X(0),H-8,'#718b99');
+ }else{
+   $('legend').innerHTML=p.lines.map(([label],i)=>'<span><i style="background:'+seriesColours[i]+'"></i>'+esc(label)+'</span>').join('');
+   const data=p.lines.flatMap(s=>s[1]),min=Math.min(...data),max=Math.max(...data),spread=max-min||Math.abs(max)||1;
+   const lo=min>=0&&min<spread*.3?0:min-spread*.09,hi=max+spread*.1;
+   const ticks=Array.from({length:5},(_,i)=>lo+i*(hi-lo)/4);
+   const L=Math.max(36,...ticks.map(n=>String(num(n)).length*7.7+12)),R=W-22,B=H-48,X=i=>L+(R-L)*i/(p.labels.length-1),Y=y=>B-(B-14)*(y-lo)/(hi-lo);
+   ticks.forEach(v=>{line(L,Y(v),R,Y(v));txt(L-8,Y(v)+4,num(v),'end')});
+   if(min<0&&max>0)line(L,Y(0),R,Y(0),'#92a7b3','stroke-dasharray="4 3"');
+   const intervals=Math.min(p.labels.length-1,Math.max(1,Math.floor((R-L)/67)));
+   for(let j=0;j<=intervals;j++){
+     const i=Math.round(j*(p.labels.length-1)/intervals);
+     txt(X(i),B+19,p.labels[i],i===p.labels.length-1?'end':i===0?'start':'middle');
+   }
+   txt((L+R)/2,H-3,p.x,'middle');
+   const cursor={bridge:0,robot:1,triton:0,value:1}[current.id];
+   if(cursor!==undefined){
+     const x0=Number(p.labels[0]),end=Number(p.labels[p.labels.length-1]);
+     const x=L+(R-L)*(values[cursor]-x0)/(end-x0);
+     if(x>=L&&x<=R)line(x,10,x,B,'#68899c','stroke-dasharray="3 3"');
+   }
+   p.lines.forEach(([label,series],i)=>{
+     const col=seriesColours[i],d=series.map((v,k)=>(k?'L':'M')+X(k)+' '+Y(v)).join(' ');
+     if(i===0)svg+='<path d="'+d+' V'+B+'H'+L+'Z" fill="'+col+'" opacity=".06"/>';
+     svg+='<path d="'+d+'" stroke="'+col+'" fill="none" stroke-width="2.8" stroke-linejoin="round" '+(i===2||/limit|threshold|ceiling|target/i.test(label)?'stroke-dasharray="6 4"':'')+'/>';
+     series.forEach((v,k)=>{if(series.length<12||k===series.length-1)svg+='<circle cx="'+X(k)+'" cy="'+Y(v)+'" r="3.8" fill="'+col+'" stroke="white" stroke-width="1.4"/>'});
+   });
+ }
+ $('plot').innerHTML=svg+'</svg>';
+}
+function record(){
+ return {case:current.id,section:current.section,inputs:current.controls.map(([name,unit],i)=>({name,value:values[i],unit})),output:out};
+}
+function render(){
+ out=current.run([...values]);
+ current.controls.forEach((ctrl,i)=>{
+   const el=$('c'+i);$('v'+i).textContent=controlValue(values[i],ctrl);
+   el.style.setProperty('--fill',100*(values[i]-ctrl[2])/(ctrl[3]-ctrl[2])+'%');
+ });
+ $('metrics').innerHTML=out.metrics.map(([name,value,unit])=>'<div><small>'+esc(name)+'</small><span class="num '+(String(num(value)).length>7?'long':'')+'">'+esc(num(value))+' <small>'+esc(unit)+'</small></span></div>').join('');
+ $('chartTitle').textContent=out.plot.title;$('unit').textContent=out.plot.unit;
+ svgChart(out.plot);
+ const [name,col]=states[out.status];$('verdict').style.setProperty('--accent',col);
+ $('verdict').innerHTML='<div class="micro">● &nbsp;'+name+'</div><strong>'+esc(out.verdict)+'</strong><p>'+esc(out.reason)+'</p>';
+ $('steps').innerHTML=out.steps.map(([head,text,ok])=>'<div class="step"><i class="'+(ok==null?'info':ok?'yes':'no')+'">'+(ok==null?'i':ok?'✓':'×')+'</i><b>'+esc(head)+'</b><span>'+esc(text)+'</span></div>').join('');
+ $('formula').textContent=out.formula;$('note').textContent=[out.note,out.details].filter(Boolean).join(' ');
+ $('pin').textContent=baseline?'Clear pin':'Pin run';$('delta').hidden=!baseline;
+ if(baseline)$('delta').textContent='Pinned → current   ·   '+baseline.output.verdict+' → '+out.verdict+'   |   '+out.metrics.map(([label,v,u],i)=>label+' '+num(baseline.output.metrics[i][1])+' → '+num(v)+' '+u).join('   ·   ');
+}
+function selectCase(id,reset=false){
+ current=catalog.find(c=>c.id===id)||catalog[0];
+ const c=current;
+ if(reset)caseCache.delete(c.id);
+ if(!caseCache.has(c.id))caseCache.set(c.id,{values:c.controls.map(f=>f[5]),baseline:null});
+ ({values,baseline}=caseCache.get(c.id));
+ $('section').textContent=groups[c.group][0]+'   /   § '+c.section;
+ $('title').textContent=c.title;$('context').textContent=c.context;$('exercise').textContent=c.exercise;
+ $('counter').textContent=catalog.length+' interactive cases';
+ $('groups').innerHTML=Object.entries(groups).map(([g,[name,path]])=>'<button data-id="'+byGroup(g)[0].id+'" aria-current="'+(g===c.group)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+path+'"/></svg>'+name+'<span>'+byGroup(g).length+'</span></button>').join('');
+ $('groupName').textContent='Choose a case';
+ $('cases').innerHTML=byGroup(c.group).map((item,i)=>'<button data-id="'+item.id+'" aria-current="'+(item===c)+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+esc(item.short)+'</button>').join('');
+ for(const id of ['cases','groups']){
+  const bar=$(id),active=bar.querySelector('[aria-current=true]');
+  if(bar.scrollWidth>bar.clientWidth)bar.scrollLeft=Math.max(0,active.offsetLeft-bar.offsetLeft-24);
+ }
+ $('controls').innerHTML=c.controls.map(([title,unit,min,max,step],i)=>{
+   const toggle=min===0&&max===1&&step===1&&!unit;
+   const reader='<output id="v'+i+'" for="c'+i+'"></output>';
+   const input='<input aria-label="'+esc(title)+'" id="c'+i+'" '+(toggle?'type="checkbox" '+(values[i]?'checked':''):'type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+values[i]+'"')+'>';
+   return '<label><span class="line"><span>'+esc(title)+'</span>'+(toggle?'<span class="toggle">'+reader+input+'</span>':reader)+'</span>'+(toggle?'':input)+'</label>';
+ }).join('');
+ c.controls.forEach((_,i)=>$('c'+i).oninput=e=>{const el=e.target;values[i]=el.type==='checkbox'?Number(el.checked):Number(el.value);render()});
+ render();
+}
+document.querySelector('aside').onclick=e=>{
+ const b=e.target.closest('button');
+ if(b){const id=b.dataset.id;if(location.hash!=='#'+id)location.hash=id;else selectCase(id)}
+};
+$('reset').onclick=()=>selectCase(current.id,true);
+$('pin').onclick=()=>{baseline=baseline?null:record();caseCache.get(current.id).baseline=baseline;render()};
+$('export').onclick=()=>{
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({book:document.querySelector('.pub strong').textContent,version:1,baseline,current:record()},null,2)],{type:'application/json'}));
+ link.href=url;link.download='CyberLab-'+current.id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+};
+window.addEventListener('resize',()=>svgChart(out.plot));
+window.addEventListener('hashchange',()=>selectCase(location.hash.slice(1)));
+if(location.protocol==='file:' || document.body.hasAttribute('data-offline'))$('python').hidden=true;
+selectCase(location.hash.slice(1));
+
+</script>
+</body></html>
