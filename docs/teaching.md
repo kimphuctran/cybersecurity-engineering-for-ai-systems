@@ -1,6 +1,6 @@
 # Teaching guide: CyberLab
 
-The five local simulation laboratories support a graduate engineering, data science, cybersecurity or industrial AI course. No exercise connects to industrial equipment or a third-party service. The book is under review at Elsevier; this repository contains code and teaching material, not the manuscript.
+The five local simulation laboratories support a graduate engineering, data science, cybersecurity or industrial AI course. No exercise connects to industrial equipment or a third-party service. These exercises accompany *Cybersecurity Engineering of AI Systems in Industrial Applications* (Elsevier, in press). The repository contains code and teaching materials.
 
 ## A three-hour practical session
 
