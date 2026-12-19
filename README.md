@@ -1,8 +1,7 @@
-# Cybersecurity Engineering for AI Systems
+# Cybersecurity Engineering of AI Systems in Industrial Applications
 
-**Industrial Applications, Risk Management, and Decision Governance**  
 Kim Phuc Tran · Univ. Lille, ENSAIT, GEMTEX  
-**Publisher: Elsevier — book manuscript under review.**
+**Elsevier, in press.**
 
 Companion research code and CyberLab teaching workbench for defensive industrial AI, statistical evidence, security-constrained learning, software assurance, and governed execution.
 
