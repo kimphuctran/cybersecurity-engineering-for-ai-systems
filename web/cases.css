@@ -11,3 +11,14 @@
 @media(max-width:1000px){.page{display:block}aside{width:100%;margin-bottom:20px}#groups,#cases{display:flex;overflow:auto;gap:5px}aside button{flex-shrink:0;width:auto;white-space:nowrap}aside .label,.rule{display:none}.pub{border:0;padding:0}header .frame{flex-wrap:wrap;gap:12px}.pub{order:3;flex-basis:100%}}
 @media(max-width:730px){.grid{grid-template-columns:1fr}.page{padding-top:13px}.parameters{display:block}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}.line{flex-wrap:wrap;gap:5px}.label{letter-spacing:.85px}.num{font-size:18px}.step{grid-template-columns:20px 1fr}.step span{grid-column:2}.exercise{align-items:flex-start}.frame{width:94%}#metrics>div+div{padding-left:9px}#metrics .num.long{font-size:15px}.pub strong{font-size:17px}.tag{font-size:9px}.step,.exercise{font-size:13px}#context{font-size:14px}footer{display:block}footer span{display:block}}@media(max-width:510px){#controls{display:flex}.tag{display:none}#metrics small{font-size:11px}#metrics .num{font-size:16px}#metrics>div{padding:0 4px}#metrics>div+div{padding-left:5px}#metrics .num small{display:block}.chart{padding:14px}h1{font-size:25px}}
 @media print{aside,.buttons,header a,.text{display:none}.page{display:block}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+#lab-language{border-radius:8px;background:#fff;color:#143447;border:1px solid #aac5cf;padding:8px 10px;font:600 14px/1.35 system-ui,sans-serif;cursor:pointer}
+#lab-language:focus-visible{outline:3px solid #f5b04a;outline-offset:3px}
+
+header .frame{flex-wrap:wrap;gap:14px}.pub{flex:1;min-width:215px}
+#lab-language{margin-left:auto;max-width:100%}
+#metrics small,.step,.line,#formula,.exercise,#delta,#title,.buttons button,.label,.num,#legend{overflow-wrap:anywhere;hyphens:auto}
+.buttons,.exercise{flex-wrap:wrap}
+#metrics>div,.grid>*,.step>*,.line>*{min-width:0}
+@media(max-width:730px){.pub{order:3;flex-basis:100%}.exercise{gap:7px}.buttons button{white-space:normal}}
+@media(max-width:510px){.brand{font-size:19px}#lab-language{font-size:13px;padding:7px 5px}}
