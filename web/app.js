@@ -4,11 +4,8 @@ const $=id=>document.getElementById(id);let selected='monitoring',result=null,re
 
 // Presentation only. Keep API field values, measurements and exported JSON intact.
 const languages=['en','fr','vi','nl'];
-const preference='kpt-lab-language';
 const requested=new URL(location.href).searchParams.get('lang');
-let saved;
-try { saved=localStorage.getItem(preference); } catch {}
-let language=[requested,saved,'en'].find(key=>languages.includes(key));
+let language=languages.includes(requested)?requested:'en';
 const messages={
   "Language": ["Langue","Ngôn ngữ","Taal"],
   "Engineering workbench": ["Atelier d’ingénierie","Bàn thực hành kỹ thuật","Technische werkbank"],
@@ -205,7 +202,6 @@ function applyLanguage(){
 }
 $('language').addEventListener('change',event=>{
   language=event.target.value;
-  try { localStorage.setItem(preference,language); } catch {}
   try {
     const url=new URL(location.href);
     url.searchParams.set('lang',language);

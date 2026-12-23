@@ -28,7 +28,7 @@ header .frame{flex-wrap:wrap;gap:14px}.pub{flex:1;min-width:215px}
 <body data-offline>
 <header><div class="frame"><div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2L30 8V17Q29 28 16 34Q3 28 2 17V8Z" stroke="#61ddc3" fill="none" stroke-width="2"/><path stroke="#61ddc3" stroke-width="2" fill="none" d="M2 17H10L13 12L17 23L20 17H30"/></svg>CyberLab</div>
 <div class="pub"><strong>Cybersecurity Engineering of AI Systems in Industrial Applications</strong><small>Kim Phuc Tran &nbsp; / &nbsp; ENSAIT · Université de Lille · GEMTEX &nbsp; / &nbsp; Elsevier</small></div>
-<select id="lab-language" aria-label="Language"><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select><span hidden id="python"></span></div></header>
+<select id="lab-language" aria-label="Language"><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="nl" value="nl">Nederlands</option><option lang="vi" value="vi">Tiếng Việt</option></select><span hidden id="python"></span></div></header>
 <div class="frame page">
 <aside><div class="label" id="counter"></div><div id="groups"></div><div class="rule"></div><div class="label" id="groupName"></div><div id="cases"></div></aside>
 <main>
@@ -1279,18 +1279,15 @@ register({
 
 </script><script>
 'use strict';
-const languages=['en','fr','vi','nl'], storageKey='kpt-lab-language';
+const languages=['en','fr','vi','nl'];
 const picker=document.getElementById('lab-language');
 const requested=new URLSearchParams(location.search).get('lang');
-let preferred;
-try{preferred=localStorage.getItem(storageKey)}catch{}
-let lang=[requested,preferred,'en'].find(code=>languages.includes(code));
+let lang=languages.includes(requested)?requested:'en';
 function applyLanguage(code){
  lang=code;
  document.documentElement.lang=lang;
  picker.value=lang;
  picker.setAttribute('aria-label',t('Language'));
- try{localStorage.setItem(storageKey,lang)}catch{}
 }
 picker.onchange=()=>{
  const next=picker.value;

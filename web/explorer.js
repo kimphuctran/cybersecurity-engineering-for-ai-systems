@@ -1,16 +1,13 @@
 'use strict';
-const languages=['en','fr','vi','nl'], storageKey='kpt-lab-language';
+const languages=['en','fr','vi','nl'];
 const picker=document.getElementById('lab-language');
 const requested=new URLSearchParams(location.search).get('lang');
-let preferred;
-try{preferred=localStorage.getItem(storageKey)}catch{}
-let lang=[requested,preferred,'en'].find(code=>languages.includes(code));
+let lang=languages.includes(requested)?requested:'en';
 function applyLanguage(code){
  lang=code;
  document.documentElement.lang=lang;
  picker.value=lang;
  picker.setAttribute('aria-label',t('Language'));
- try{localStorage.setItem(storageKey,lang)}catch{}
 }
 picker.onchange=()=>{
  const next=picker.value;
